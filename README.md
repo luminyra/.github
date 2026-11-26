@@ -1,8 +1,8 @@
 # luminyra/.github
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://images.luminyra.dev/luminyra/github/.github/readme-banner-dark.webp">
-  <img alt="Luminyra portrait with warm dry-brush strokes." src="https://images.luminyra.dev/luminyra/github/.github/readme-banner.webp" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://images.luminyra.dev/luminyra/brand/profile-dark.webp">
+  <img alt="Luminyra portrait with warm dry-brush strokes." src="https://images.luminyra.dev/luminyra/brand/profile-light.webp" width="100%">
 </picture>
 
 This repository maintains Luminyra’s public profile and shared community files. To find a library, visit the [Luminyra organization profile](https://github.com/luminyra).
@@ -39,7 +39,7 @@ Add it to the [profile’s library table](profile/README.md#choose-a-library). C
 
 ### Replace the banners
 
-Edit the two WebP source files in `luminyra-images/github/.github/` in the shared workspace. Upload them to the R2 bucket `luminyra-images` under `luminyra/github/.github/`. Keep the filenames and dimensions so both READMEs can select the light or dark version.
+Edit `profile-light.webp` and `profile-dark.webp` in `luminyra-images/luminyra/brand/` in the shared workspace. Upload them to the R2 bucket `luminyra-images` under `luminyra/brand/`. Keep the filenames and dimensions so both READMEs can select the light or dark version.
 
 ### Update a contribution rule
 

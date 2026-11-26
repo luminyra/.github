@@ -1,38 +1,45 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://images.luminyra.dev/luminyra/github/.github/readme-banner-dark.webp">
-  <img alt="Luminyra: seven small libraries for Go 1.27 and later" src="https://images.luminyra.dev/luminyra/github/.github/readme-banner.webp" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://images.luminyra.dev/luminyra/brand/profile-dark.webp">
+  <img alt="Luminyra portrait with warm dry-brush strokes." src="https://images.luminyra.dev/luminyra/brand/profile-light.webp" width="100%">
 </picture>
 
 <p align="center">
-  <b>Seven small Go libraries. Each does one job, with the standard library alone.</b>
+  <b>Small Go libraries. Each does one job, with no third-party dependencies.</b>
   <br>
-  <sub>Generic methods&nbsp;&nbsp;·&nbsp;&nbsp;Iterators&nbsp;&nbsp;·&nbsp;&nbsp;Zero dependencies&nbsp;&nbsp;·&nbsp;&nbsp;Benchmarked</sub>
+  <sub>Generic methods&nbsp;&nbsp;·&nbsp;&nbsp;Iterators&nbsp;&nbsp;·&nbsp;&nbsp;No third-party dependencies&nbsp;&nbsp;·&nbsp;&nbsp;Benchmarked</sub>
 </p>
 
 <p align="center">
   <a href="https://go.dev/doc/devel/release"><img alt="Go 1.27+" src="https://img.shields.io/badge/Go-1.27%2B-c8763a?style=flat-square&logo=go&logoColor=white&labelColor=3b2a22"></a>
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-c8763a?style=flat-square&labelColor=3b2a22">
+  <img alt="No third-party dependencies" src="https://img.shields.io/badge/third--party%20deps-none-c8763a?style=flat-square&labelColor=3b2a22">
   <img alt="Test coverage of at least 95%" src="https://img.shields.io/badge/coverage-%E2%89%A595%25-c8763a?style=flat-square&labelColor=3b2a22">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-c8763a?style=flat-square&labelColor=3b2a22">
 </p>
 
 <br>
 
-<p align="center">
-  <a href="https://github.com/luminyra/memo"><img width="49%" alt="memo: one load for concurrent misses" src="https://images.luminyra.dev/luminyra/github/memo/readme-banner.webp"></a>
-  <a href="https://github.com/luminyra/ioc"><img width="49%" alt="ioc: resolve services by type" src="https://images.luminyra.dev/luminyra/github/ioc/readme-banner.webp"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/luminyra/errs"><img width="49%" alt="errs: keep the cause, add context" src="https://images.luminyra.dev/luminyra/github/errs/readme-banner.webp"></a>
-  <a href="https://github.com/luminyra/sl"><img width="49%" alt="sl: keep every error, sample the noise" src="https://images.luminyra.dev/luminyra/github/sl/readme-banner.webp"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/luminyra/coll"><img width="49%" alt="coll: pull only what you need" src="https://images.luminyra.dev/luminyra/github/coll/readme-banner.webp"></a>
-  <a href="https://github.com/luminyra/fp"><img width="49%" alt="fp: chain operations that may fail" src="https://images.luminyra.dev/luminyra/github/fp/readme-banner.webp"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/luminyra/rx"><img width="49%" alt="rx: merge events as they arrive" src="https://images.luminyra.dev/luminyra/github/rx/readme-banner.webp"></a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/memo"><img src="https://images.luminyra.dev/luminyra/github/memo/cover.webp" alt="A golden key rests in an olive cache slot connected to request tags." width="360"><br><strong>memo</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/ioc"><img src="https://images.luminyra.dev/luminyra/github/ioc/cover.webp" alt="An amber joint and a blue block hover above matching sockets." width="360"><br><strong>ioc</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/errs"><img src="https://images.luminyra.dev/luminyra/github/errs/cover.webp" alt="A cracked wax seal wrapped in parchment and tagged for context." width="360"><br><strong>errs</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/sl"><img src="https://images.luminyra.dev/luminyra/github/sl/cover.webp" alt="A log press processes a paper slip beside labeled log cards." width="360"><br><strong>sl</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/coll"><img src="https://images.luminyra.dev/luminyra/github/coll/cover.webp" alt="A ticket press separates numbered stubs from a strip of illustrated tickets." width="360"><br><strong>coll</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/fp"><img src="https://images.luminyra.dev/luminyra/github/fp/cover.webp" alt="A sage-green mechanical track connects several stages above a coral path." width="360"><br><strong>fp</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/rx"><img src="https://images.luminyra.dev/luminyra/github/rx/cover.webp" alt="Indigo and coral signal pulses converge into a single stream." width="360"><br><strong>rx</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/conc"><img src="https://images.luminyra.dev/luminyra/github/conc/cover.webp" alt="A tabletop dispatch fixture meters work with a brass admission bar and parallel tracks." width="360"><br><strong>conc</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/resil"><img src="https://images.luminyra.dev/luminyra/github/resil/cover.webp" alt="A spring-return circuit breaker with separated copper contacts and a timer." width="360"><br><strong>resil</strong></a></td>
+    <td></td>
+  </tr>
+</table>
 
 <br>
 
@@ -47,6 +54,8 @@
 | Filter, transform and group collections with lazy pipelines | [**coll**](https://github.com/luminyra/coll) |
 | Handle missing values and chain steps that can fail | [**fp**](https://github.com/luminyra/fp) |
 | Combine event streams from channels, timers or iterators | [**rx**](https://github.com/luminyra/rx) |
+| Limit concurrent work, queue jobs or share in-flight results | [**conc**](https://github.com/luminyra/conc) |
+| Retry, circuit-break, cap and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
 
 ## Get started
 
