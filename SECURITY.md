@@ -6,12 +6,12 @@ Security fixes are released for the latest minor version of each library. Until 
 
 ## Reporting a vulnerability
 
-Please do not report security issues in public issues, pull requests or discussions.
+Email [security@luminyra.dev](mailto:security@luminyra.dev) to report a vulnerability privately. If the affected repository offers **Report a vulnerability** on its **Advisories** page, you can also use that form.
 
-Report them privately through GitHub: open the affected repository, go to **Security**, then **Report a vulnerability**. Include:
+Keep vulnerability reports and follow-up details private during review. Include the following details.
 
-- the affected library and version,
-- a description of the issue and its impact,
-- a minimal program or steps that reproduce it.
+- The affected library and version
+- A description of the issue and its impact
+- A minimal program or steps that reproduce it
 
 You will receive an acknowledgement after the report has been reviewed. Once a fix is ready, it is released together with a GitHub security advisory that credits the reporter, unless you prefer to stay anonymous.

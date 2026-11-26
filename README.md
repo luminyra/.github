@@ -28,7 +28,7 @@ Manage CI workflows and Dependabot settings in each library repository. See [Git
 ## Required settings
 
 - Keep this repository public so GitHub can display the organization profile and apply the shared defaults.
-- Enable private vulnerability reporting for each library repository so reporters can follow the [security policy](SECURITY.md).
+- Enable private vulnerability reporting for each library repository to offer GitHub’s form alongside the [security email](SECURITY.md#reporting-a-vulnerability).
 - Route `conduct@luminyra.dev` to a maintainer’s mailbox through Cloudflare Email Routing.
 
 ## Maintain the profile and defaults
