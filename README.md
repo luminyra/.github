@@ -1,0 +1,60 @@
+# luminyra/.github
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://images.luminyra.dev/luminyra/github/.github/readme-banner-dark.webp">
+  <img alt="Luminyra portrait with warm dry-brush strokes." src="https://images.luminyra.dev/luminyra/github/.github/readme-banner.webp" width="100%">
+</picture>
+
+This repository maintains Luminyra’s public profile and shared community files. To find a library, visit the [Luminyra organization profile](https://github.com/luminyra).
+
+## Shared files
+
+| File | Purpose |
+| --- | --- |
+| [`profile/README.md`](profile/README.md) | Introduces the libraries on the organization profile. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Explains how to contribute and which checks to run. |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Describes community expectations and how to report concerns. |
+| [`SECURITY.md`](SECURITY.md) | Explains how to report vulnerabilities privately. |
+| [`SUPPORT.md`](SUPPORT.md) | Shows where to get help with a library. |
+| [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE) | Provides forms for bug reports, feature requests, and questions. |
+| [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) | Provides a checklist for opening a pull request. |
+
+## How GitHub applies defaults
+
+GitHub uses a shared community file when a repository has no file of that type. For files that support multiple locations, GitHub checks `.github/`, the repository root, then `docs/`. A valid issue template or configuration in the repository’s own `.github/ISSUE_TEMPLATE/` replaces the shared set.
+
+Manage CI workflows and Dependabot settings in each library repository. See [GitHub’s default community file rules](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
+
+## Required settings
+
+- Keep this repository public so GitHub can display the organization profile and apply the shared defaults.
+- Enable private vulnerability reporting for each library repository so reporters can follow the [security policy](SECURITY.md).
+- Route `conduct@luminyra.dev` to a maintainer’s mailbox through Cloudflare Email Routing.
+
+## Maintain the profile and defaults
+
+### Add a library
+
+Add it to the [profile’s library table](profile/README.md#choose-a-library). Copy `.github/workflows/ci.yml`, `.github/dependabot.yml`, and `Makefile` from an existing library. Use the shared community files.
+
+### Replace the banners
+
+Edit the two WebP source files in `luminyra-images/github/.github/` in the shared workspace. Upload them to the R2 bucket `luminyra-images` under `luminyra/github/.github/`. Keep the filenames and dimensions so both READMEs can select the light or dark version.
+
+### Update a contribution rule
+
+Edit [`CONTRIBUTING.md`](CONTRIBUTING.md) and any matching item in the [pull request checklist](PULL_REQUEST_TEMPLATE.md). Update each library’s CI workflow and Makefile when changing a rule they enforce, such as the coverage threshold.
+
+## Preview the profile
+
+From this repository’s root, use GitHub’s Markdown API to generate a local HTML preview.
+
+```sh
+jq -Rs '{text: ., mode: "gfm", context: "luminyra/.github"}' profile/README.md \
+  | curl --fail-with-body --silent --show-error \
+      -H 'Accept: application/vnd.github+json' \
+      -H 'Content-Type: application/json' \
+      --data-binary @- https://api.github.com/markdown > preview.html
+```
+
+After publishing changes to the shared forms, check them from **New issue** in a library repository.
