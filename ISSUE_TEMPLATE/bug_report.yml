@@ -1,0 +1,52 @@
+name: Bug report
+description: Report something that does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Security issues must be reported privately; see the security policy.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you report
+      options:
+        - label: I searched the existing issues and this bug has not been reported.
+          required: true
+        - label: I reproduced the bug with the latest release.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: The version from your go.mod, for example v0.1.0.
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version and platform
+      description: The output of `go version`, for example `go version go1.27.4 linux/arm64`.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A small, complete program that shows the problem.
+      render: go
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the full output or error message.
+    validations:
+      required: true

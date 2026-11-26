@@ -1,0 +1,17 @@
+name: Question
+description: Ask how to use a library.
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: attempt
+    attributes:
+      label: What you tried
+      description: The smallest program that shows your attempt.
+      render: go
