@@ -55,7 +55,7 @@
 | Handle missing values and chain steps that can fail | [**fp**](https://github.com/luminyra/fp) |
 | Combine event streams from channels, timers or iterators | [**rx**](https://github.com/luminyra/rx) |
 | Limit concurrent work, queue jobs or share in-flight results | [**conc**](https://github.com/luminyra/conc) |
-| Retry, circuit-break, cap and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
+| Retry, circuit-break, cap, rate-limit and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
 
 ## Get started
 
