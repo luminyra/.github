@@ -1,0 +1,54 @@
+# Reusable release check. Each repository's release.yml calls it when a tag
+# is pushed: a fresh module outside the repository downloads the tagged
+# version through the public module proxy and checksum database and builds
+# every package in it, as a user's `go get` would. The proxy fetches a new
+# tag on first request, so failures are retried a few times.
+name: Release
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  GOWORK: 'off'
+  GOTOOLCHAIN: local
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache: false
+
+      - name: Install the tagged module as a consumer
+        env:
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # v1.2.3 tags the root module; dir/v1.2.3 tags the module in dir.
+          version=${TAG##*/}
+          prefix=${TAG%"$version"}
+          module="github.com/$REPO${prefix:+/${prefix%/}}"
+          echo "module $module, version $version"
+          cd "$(mktemp -d)"
+          go mod init example.com/consumer
+          for attempt in 1 2 3 4 5; do
+            if go get "$module@$version"; then break; fi
+            if [[ $attempt == 5 ]]; then exit 1; fi
+            sleep $((attempt * 30))
+          done
+          # The module's own packages, not those of nested modules under its path.
+          pkgs=$(go list -e -f '{{if and .Module (eq .Module.Path "'"$module"'")}}{{.ImportPath}}{{end}}' "$module/...")
+          if [[ -z "$pkgs" ]]; then echo "::error::no packages found in $module@$version"; exit 1; fi
+          go get $pkgs
+          go build $pkgs
+          echo "### Installed $module@$version ($(wc -w <<<"$pkgs") packages)" >> "$GITHUB_STEP_SUMMARY"

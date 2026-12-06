@@ -25,15 +25,17 @@ Some libraries depend on others, for example `memo`, `resil`, `rx` and `srv` on 
 
 ## Checks
 
-Pull requests must pass the same checks as CI. Every repository has a Makefile; run `make` to list the targets:
+Every repository has a Makefile; run `make` to list the targets. CI runs `make check` through the organization's [shared workflow](.github/workflows/go.yml), then requires `go fix -diff` to be empty and `govulncheck` to pass in every module:
 
 ```sh
-make check      # formatting, go mod tidy, go vet, race tests and the coverage gate
-make fix        # modernizations that go fix would apply; should be empty
-make cover      # coverage of the library package; fails below 95% (COVER_MIN)
+make check      # formatting, go mod tidy, go vet, shuffled race tests with the coverage gate, examples
+make fix        # modernizations that go fix would apply; must be empty
+make cover      # race tests and library coverage; fails below 95% (COVER_MIN)
 make bench      # benchmarks, saved to bench.txt (BENCH=regexp, COUNT=runs)
-make examples   # run every program in examples/
+make examples   # run the examples
 ```
+
+Pushing a release tag (`v1.2.3`, or `dir/v1.2.3` for a sub-module) runs the [release check](.github/workflows/release.yml), which installs the tagged module through the public module proxy as a user would.
 
 For a change that affects performance, run `make bench` before and after, and include the [benchstat](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat) comparison in the pull request.
 

@@ -1,0 +1,89 @@
+# Reusable CI for the Luminyra Go libraries. Each repository's ci.yml calls
+# it; the repository's `make check` is the single list of build and test
+# checks, so CI and local runs cannot drift apart. On top of it this workflow
+# runs two organization-wide gates in every module: `go fix` must have
+# nothing to change and govulncheck must find no reachable vulnerability.
+name: Go
+
+on:
+  workflow_call:
+    inputs:
+      buf-version:
+        description: Install this version of buf before make check (empty to skip).
+        type: string
+        default: ''
+      cache:
+        description: Cache Go modules and builds; enable for repositories with a go.sum.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  GOWORK: 'off'
+  GOTOOLCHAIN: local
+  GOVULNCHECK_VERSION: v1.10.0
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache: ${{ inputs.cache }}
+          cache-dependency-path: '**/go.sum'
+
+      - name: Install buf
+        if: inputs.buf-version != ''
+        env:
+          BUF_VERSION: ${{ inputs.buf-version }}
+        run: |
+          go install "github.com/bufbuild/buf/cmd/buf@$BUF_VERSION"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: make check
+        run: make check 2>&1 | tee "$RUNNER_TEMP/check.txt"
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          {
+            echo '### Statement coverage'
+            echo
+            awk '/^== / { module = $2 } /^coverage:/ { printf "    %-10s %s\n", (module == "" ? "." : module), $2 }' "$RUNNER_TEMP/check.txt"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: go fix has nothing to change
+        run: |
+          status=0
+          while read -r mod; do
+            dir=$(dirname "$mod")
+            out=$(cd "$dir" && go fix -diff ./...)
+            if [[ -n "$out" ]]; then
+              printf '::error::go fix would change %s\n%s\n' "$dir" "$out"
+              status=1
+            fi
+          done < <(find . -name go.mod -not -path './.git/*' | sort)
+          exit "$status"
+
+      - name: govulncheck
+        run: |
+          go install "golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK_VERSION"
+          status=0
+          while read -r mod; do
+            dir=$(dirname "$mod")
+            echo "== $dir"
+            (cd "$dir" && "$(go env GOPATH)/bin/govulncheck" ./...) || status=1
+          done < <(find . -name go.mod -not -path './.git/*' | sort)
+          exit "$status"
