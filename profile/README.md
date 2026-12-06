@@ -4,14 +4,14 @@
 </picture>
 
 <p align="center">
-  <b>Small Go libraries. Each does one job, with no third-party dependencies.</b>
+  <b>Small Go libraries. Each does one job, and its core has no third-party dependencies.</b>
   <br>
-  <sub>Generic methods&nbsp;&nbsp;·&nbsp;&nbsp;Iterators&nbsp;&nbsp;·&nbsp;&nbsp;No third-party dependencies&nbsp;&nbsp;·&nbsp;&nbsp;Benchmarked</sub>
+  <sub>Generic methods&nbsp;&nbsp;·&nbsp;&nbsp;Iterators&nbsp;&nbsp;·&nbsp;&nbsp;Dependency-free cores&nbsp;&nbsp;·&nbsp;&nbsp;Benchmarked</sub>
 </p>
 
 <p align="center">
   <a href="https://go.dev/doc/devel/release"><img alt="Go 1.27+" src="https://img.shields.io/badge/Go-1.27%2B-c8763a?style=flat-square&logo=go&logoColor=white&labelColor=3b2a22"></a>
-  <img alt="No third-party dependencies" src="https://img.shields.io/badge/third--party%20deps-none-c8763a?style=flat-square&labelColor=3b2a22">
+  <img alt="No third-party dependencies in core modules" src="https://img.shields.io/badge/core%20third--party%20deps-none-c8763a?style=flat-square&labelColor=3b2a22">
   <img alt="Test coverage of at least 95%" src="https://img.shields.io/badge/coverage-%E2%89%A595%25-c8763a?style=flat-square&labelColor=3b2a22">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-c8763a?style=flat-square&labelColor=3b2a22">
 </p>
@@ -37,6 +37,18 @@
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/luminyra/resil"><img src="https://images.luminyra.dev/luminyra/github/resil/cover.webp" alt="A spring-return circuit breaker with separated copper contacts and a timer." width="360"><br><strong>resil</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/conf"><img src="https://images.luminyra.dev/luminyra/github/conf/cover.webp" alt="A colored-pencil drawing of teal and walnut adjustment dials with brass tabs and a pointer on cream paper." width="360"><br><strong>conf</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/codec"><img src="https://images.luminyra.dev/luminyra/github/codec/cover.webp" alt="A colored-pencil drawing of a hand-cranked printing press feeding a sheet of paper between brass rollers." width="360"><br><strong>codec</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/obs"><img src="https://images.luminyra.dev/luminyra/github/obs/cover.webp" alt="A workshop lens follows a signal across three contacts, beside log slips and a histogram." width="360"><br><strong>obs</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/trans"><img src="https://images.luminyra.dev/luminyra/github/trans/cover.webp" alt="A hand-drawn four-way splitter on paper, with a brass turntable on a blue base and two colored blocks." width="360"><br><strong>trans</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/srv"><img src="https://images.luminyra.dev/luminyra/github/srv/cover.webp" alt="Three keys of cream, teal and coral joined by a brass bar on a blue base, beside a teal status light." width="360"><br><strong>srv</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover.webp" alt="A wind-up timer with a coral pointer, exposed brass ratchet and winding key." width="360"><br><strong>tick</strong></a></td>
     <td></td>
   </tr>
 </table>
@@ -56,6 +68,14 @@
 | Combine event streams from channels, timers or iterators | [**rx**](https://github.com/luminyra/rx) |
 | Limit concurrent work, queue jobs or share in-flight results | [**conc**](https://github.com/luminyra/conc) |
 | Retry, circuit-break, cap, rate-limit and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
+| Load configuration from defaults, files, environment variables and flags | [**conf**](https://github.com/luminyra/conf) |
+| Read and write JSON, TOML and YAML with the standard library alone | [**codec**](https://github.com/luminyra/codec) |
+| Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
+| Serve gRPC services to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
+| Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
+| Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
+
+Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `trans/ws` (gorilla/websocket). The one exception is `trans`, a gRPC gateway, whose root module depends on gRPC and Protobuf.
 
 ## Get started
 

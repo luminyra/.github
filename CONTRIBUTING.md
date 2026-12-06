@@ -13,7 +13,7 @@ Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT
 
 ## Development setup
 
-You need Go 1.27 or later. Each library is a single module with no third-party dependencies:
+You need Go 1.27 or later. Each library's root module has no third-party dependencies (`trans`, a gRPC gateway, depends on gRPC and Protobuf); optional integrations live in sub-modules with their own `go.mod`:
 
 ```sh
 git clone https://github.com/luminyra/<library>.git
@@ -21,7 +21,7 @@ cd <library>
 go test ./...
 ```
 
-`memo`, `resil` and `rx` depend on `conc`. To change them together, clone the libraries side by side and add a `go.work` in the parent directory that uses them; do not commit it. CI runs with `GOWORK=off` against the published versions.
+Some libraries depend on others, for example `memo`, `resil`, `rx` and `srv` on `conc`, and `tick` on `conc`, `errs` and `resil`. To change them together, clone the libraries side by side and add a `go.work` in the parent directory that uses them; do not commit it. CI runs with `GOWORK=off` against the published versions.
 
 ## Checks
 
@@ -42,7 +42,7 @@ For a change that affects performance, run `make bench` before and after, and in
 ### Code
 
 - Keep the standard library first: do not add what `slices`, `maps`, `cmp`, `iter` or `log/slog` already provide.
-- Do not add third-party dependencies. The only dependencies between Luminyra libraries point down to `conc`, the concurrency base layer, and only from `memo`, `rx`, `ioc` and `resil`, when a feature needs one of its primitives. `conc`, `fp`, `coll`, `errs` and `sl` depend on the standard library alone. A new dependency between libraries needs an issue first.
+- Do not add third-party dependencies to a root module. An integration with a third-party SDK goes in a sub-module with its own `go.mod` inside the library, such as `obs/telemetry` or `trans/ws`; `trans` itself depends on gRPC and Protobuf because it is a gRPC gateway. Dependencies between Luminyra libraries point down, never in a cycle: `conc`, `fp`, `coll`, `errs`, `sl`, `codec`, `conf`, `ioc` and `obs` depend on the standard library alone; `memo`, `resil`, `rx` and `srv` use `conc`; `tick` uses `conc`, `errs` and `resil`; `trans` uses `errs`. A sub-module must not import another module's `internal` packages. A new dependency between libraries needs an issue first.
 - Use current Go: generic methods, iterators, `errors.AsType`, `new(expr)` and other features of the supported Go versions.
 - Every exported identifier needs a doc comment in English that starts with its name. Use doc links such as `[Seq.Map]` when referring to other identifiers.
 
