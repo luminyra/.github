@@ -53,7 +53,7 @@ For a change that affects performance, run `make bench` before and after, and in
 - Add or update tests for every behavior change. Tests live next to the code they cover: `seq.go` is tested in `seq_test.go`.
 - Prefer table-driven tests and `t.Context()`. Test time-dependent code with `testing/synctest` instead of real sleeps.
 - New public API needs an `Example` function in `example_test.go` with an `// Output:` comment.
-- Programs under `examples/` must stay runnable with `go run`, use only the library itself and the standard library, and keep their `// region:` markers, because the documentation site extracts code from them.
+- Write snippets for the documentation site as Go `Example` functions in `example_test.go` with an `// Output:` comment. The site displays the function body and its tested output. Keep standalone programs under `examples/` when readers need to run a command or service with `go run`, and follow the module dependency rules above.
 
 ### Commits and pull requests
 
