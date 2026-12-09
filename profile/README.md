@@ -49,7 +49,7 @@
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover.webp" alt="A wind-up timer with a coral pointer, exposed brass ratchet and winding key." width="360"><br><strong>tick</strong></a></td>
-    <td></td>
+    <td align="center"><a href="https://github.com/luminyra/cask"><img src="https://images.luminyra.dev/luminyra/github/cask/cover.webp" alt="A teal cask with brass hoops stands beside an open ledger and two record cards." width="360"><br><strong>cask</strong></a></td>
   </tr>
 </table>
 
