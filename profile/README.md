@@ -59,6 +59,7 @@
 
 | I want to… | Use |
 | :-- | :-- |
+| Query typed rows and run transactions or SQL migrations on database/sql | [**cask**](https://github.com/luminyra/cask) |
 | Cache slow database or API lookups | [**memo**](https://github.com/luminyra/memo) |
 | Wire up services by type and close them in order | [**ioc**](https://github.com/luminyra/ioc) |
 | Attach error codes, typed context and stack traces to errors | [**errs**](https://github.com/luminyra/errs) |
