@@ -51,6 +51,9 @@
     <td align="center"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover.webp" alt="A wind-up timer with a coral pointer, exposed brass ratchet and winding key." width="360"><br><strong>tick</strong></a></td>
     <td align="center"><a href="https://github.com/luminyra/cask"><img src="https://images.luminyra.dev/luminyra/github/cask/cover.webp" alt="A teal cask with brass hoops stands beside an open ledger and two record cards." width="360"><br><strong>cask</strong></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/veto"><img src="https://images.luminyra.dev/luminyra/github/veto/cover.webp" alt="A brass go/no-go gauge on a walnut stand beside form cards, one flagged with a coral tab." width="360"><br><strong>veto</strong></a></td>
+  </tr>
 </table>
 
 <br>
@@ -70,13 +73,14 @@
 | Limit concurrent work, queue jobs or share in-flight results | [**conc**](https://github.com/luminyra/conc) |
 | Retry, circuit-break, cap, rate-limit and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
 | Load configuration from defaults, files, environment variables and flags | [**conf**](https://github.com/luminyra/conf) |
+| Validate requests and configuration with reusable Go functions | [**veto**](https://github.com/luminyra/veto) |
 | Read and write JSON, TOML and YAML with the standard library alone | [**codec**](https://github.com/luminyra/codec) |
 | Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
 | Write plain HTTP handlers, serve gRPC, and expose gRPC services to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
 | Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
 
-Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`; the `trans` root module uses only the standard library.
+Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`. The `trans` root module uses the standard library, errs, and veto.
 
 ## Get started
 
