@@ -53,6 +53,7 @@
   </tr>
   <tr>
     <td align="center"><a href="https://github.com/luminyra/veto"><img src="https://images.luminyra.dev/luminyra/github/veto/cover.webp" alt="A brass go/no-go gauge on a walnut stand beside form cards, one flagged with a coral tab." width="360"><br><strong>veto</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover.webp" alt="A brass lock cylinder and a matching teal-inlaid key rest on a walnut tray." width="360"><br><strong>ward</strong></a></td>
   </tr>
 </table>
 
