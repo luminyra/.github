@@ -71,11 +71,11 @@
 | Load configuration from defaults, files, environment variables and flags | [**conf**](https://github.com/luminyra/conf) |
 | Read and write JSON, TOML and YAML with the standard library alone | [**codec**](https://github.com/luminyra/codec) |
 | Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
-| Serve gRPC services to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
+| Write plain HTTP handlers, serve gRPC, and expose gRPC services to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
 | Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
 
-Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `trans/ws` (gorilla/websocket). The one exception is `trans`, a gRPC gateway, whose root module depends on gRPC and Protobuf.
+Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`; the `trans` root module uses only the standard library.
 
 ## Get started
 
