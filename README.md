@@ -39,7 +39,7 @@ Add it to the [profile’s library table](profile/README.md#choose-a-library). C
 
 ### Replace the banners
 
-Edit `profile-light.webp` and `profile-dark.webp` in `luminyra-images/luminyra/brand/` in the shared workspace. Upload them to the R2 bucket `luminyra-images` under `luminyra/brand/`. Keep the filenames and dimensions so both READMEs can select the light or dark version.
+Download `profile-light.webp` and `profile-dark.webp` from `https://images.luminyra.dev/luminyra/brand/` and edit them. Upload them to the R2 bucket `luminyra-images` under `luminyra/brand/`. Keep the filenames and dimensions so both READMEs can select the light or dark version.
 
 ### Update a contribution rule
 
