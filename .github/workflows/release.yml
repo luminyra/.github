@@ -46,8 +46,9 @@ jobs:
             if [[ $attempt == 5 ]]; then exit 1; fi
             sleep $((attempt * 30))
           done
-          # The module's own packages, not those of nested modules under its path.
-          pkgs=$(go list -e -f '{{if and .Module (eq .Module.Path "'"$module"'")}}{{.ImportPath}}{{end}}' "$module/...")
+          # The module's own packages, not those of nested modules under its path
+          # or ones holding only tests, which go build refuses.
+          pkgs=$(go list -e -f '{{if and .GoFiles .Module (eq .Module.Path "'"$module"'")}}{{.ImportPath}}{{end}}' "$module/...")
           if [[ -z "$pkgs" ]]; then echo "::error::no packages found in $module@$version"; exit 1; fi
           go get $pkgs
           go build $pkgs
