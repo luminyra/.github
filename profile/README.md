@@ -68,7 +68,20 @@
     <td align="center"><a href="https://github.com/luminyra/mint"><img src="https://images.luminyra.dev/luminyra/github/mint/cover.webp?v=1" alt="A certificate with a gold rosette and teal ribbons rests under a brass press." width="360"><br><strong>mint</strong></a></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover.webp?v=1" alt="A lighthouse overlooks a teal tugboat moored at a wooden quay." width="360"><br><strong>quay</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover.webp?v=1" alt="A lighthouse overlooks a teal tugboat moored at a wooden quay." width="360"><br><strong>quay</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/glot"><img src="https://images.luminyra.dev/luminyra/github/glot/cover.webp" alt="A bound dictionary with a coral bookmark and two brass speech bubbles." width="360"><br><strong>glot</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/comb/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/comb/cover.webp" alt="A brass comb rests on a note with one word masked in coral." width="360"><br><strong>comb</strong> · Demo</a></td>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/hail/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/hail/cover.webp" alt="A brass bell on a walnut base stands beside two envelopes, one sealed with wax." width="360"><br><strong>hail</strong> · Demo</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/beam/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/beam/cover.webp" alt="A radio transmitter sends a signal beside a small envelope." width="360"><br><strong>beam</strong> · Demo</a></td>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/moor/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/moor/cover.webp" alt="Small boats moored along a quay, each tied to its own bollard." width="360"><br><strong>moor</strong> · Demo</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/ordo/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/ordo/cover.webp" alt="A teal counter with a brass lever sits beside a stack of tickets." width="360"><br><strong>ordo</strong> · Demo</a></td>
+    <td align="center"><a href="https://images.luminyra.dev/luminyra/github/silo/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/silo/cover.webp" alt="A row of grain silos." width="360"><br><strong>silo</strong> · Demo</a></td>
   </tr>
 </table>
 
@@ -103,6 +116,7 @@
 | Route and balance HTTP and gRPC requests in a Go reverse proxy | [**lane**](https://github.com/luminyra/lane) |
 | Select and reload TLS certificates without restarting a service | [**mint**](https://github.com/luminyra/mint) |
 | Expose gRPC services to HTTP clients through a configurable API gateway | [**quay**](https://github.com/luminyra/quay) |
+| Translate messages and select plural forms for the reader’s language | [**glot**](https://github.com/luminyra/glot) |
 
 Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`. The `trans` root module uses the standard library, errs, and veto.
 
