@@ -76,8 +76,8 @@
 
 | I want to… | Use |
 | :-- | :-- |
-| Translate requests and streams between model APIs | [**loom** demo](https://images.luminyra.dev/luminyra/github/loom/demo.webp) |
-| Calculate the price of a request and enforce spending limits | [**toll** demo](https://images.luminyra.dev/luminyra/github/toll/demo.webp) |
+| Translate requests and streams between model APIs | [**loom**](https://github.com/luminyra/loom) |
+| Calculate the price of a request and enforce spending limits | [**toll**](https://github.com/luminyra/toll) |
 
 ## Ready to run
 
@@ -87,7 +87,9 @@ These services use the libraries above. Each runs as a standalone program.
 | :-- | :-- |
 | Put an API gateway in front of gRPC services, configured by one YAML file | [**quay**](https://github.com/luminyra/quay) |
 | Sign your apps’ users in with email and password | [**ward**](https://github.com/luminyra/ward) |
-| Route model calls for a team and track spending per member | [**weir** demo](https://images.luminyra.dev/luminyra/github/weir/demo.webp) |
+| Route model calls for a team and track spending per member | [**weir**](https://github.com/luminyra/weir) |
+| Keep client connections open and forward commands over NATS | [**pier**](https://github.com/luminyra/pier) |
+| Store and deliver chat messages and sync devices after a disconnect | [**lark**](https://github.com/luminyra/lark) |
 
 For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens.
 
@@ -123,49 +125,53 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/conc"><img src="https://images.luminyra.dev/luminyra/github/conc/cover.webp" alt="A tabletop dispatch fixture meters work with a brass admission bar and parallel tracks." width="200"><br><strong>conc</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/codec"><img src="https://images.luminyra.dev/luminyra/github/codec/cover.webp" alt="A colored-pencil drawing of a hand-cranked printing press feeding a sheet of paper between brass rollers." width="200"><br><strong>codec</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/veto"><img src="https://images.luminyra.dev/luminyra/github/veto/cover.webp" alt="A brass go/no-go gauge on a walnut stand beside form cards, one flagged with a coral tab." width="200"><br><strong>veto</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/veto"><img src="https://images.luminyra.dev/luminyra/github/veto/cover-v4.webp" alt="A validator marks one form with a cross and another with a check." width="200"><br><strong>veto</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/ioc"><img src="https://images.luminyra.dev/luminyra/github/ioc/cover.webp" alt="An amber joint and a blue block hover above matching sockets." width="200"><br><strong>ioc</strong></a></td>
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/srv"><img src="https://images.luminyra.dev/luminyra/github/srv/cover.webp?v=2" alt="Three keys of cream, teal and coral joined by a brass bar on a blue base, beside a teal status light." width="200"><br><strong>srv</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/conf"><img src="https://images.luminyra.dev/luminyra/github/conf/cover.webp" alt="A colored-pencil drawing of teal and walnut adjustment dials with brass tabs and a pointer on cream paper." width="200"><br><strong>conf</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/sl"><img src="https://images.luminyra.dev/luminyra/github/sl/cover.webp" alt="A log press processes a paper slip beside labeled log cards." width="200"><br><strong>sl</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/obs"><img src="https://images.luminyra.dev/luminyra/github/obs/cover.webp" alt="A workshop lens follows a signal across three contacts, beside log slips and a histogram." width="200"><br><strong>obs</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/obs"><img src="https://images.luminyra.dev/luminyra/github/obs/cover-v4.webp" alt="A magnifying glass enlarges one point on a trace." width="200"><br><strong>obs</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover.webp" alt="A wind-up timer with a coral pointer, exposed brass ratchet and winding key." width="200"><br><strong>tick</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/glot"><img src="https://images.luminyra.dev/luminyra/github/glot/cover.webp" alt="A bound dictionary with a coral bookmark and two brass speech bubbles." width="200"><br><strong>glot</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover-v4.webp" alt="A stopwatch with a red hand and a looping cord." width="200"><br><strong>tick</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/glot"><img src="https://images.luminyra.dev/luminyra/github/glot/cover-v4.webp" alt="Two speech bubbles rise from the facing pages of a dictionary." width="200"><br><strong>glot</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/trans"><img src="https://images.luminyra.dev/luminyra/github/trans/cover.webp?v=1" alt="A hand-drawn four-way splitter on paper, with a brass turntable on a blue base and two colored blocks." width="200"><br><strong>trans</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/lane"><img src="https://images.luminyra.dev/luminyra/github/lane/cover.webp?v=1" alt="A lever directs a single brass track onto one of two branches on a walnut base." width="200"><br><strong>lane</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/lane"><img src="https://images.luminyra.dev/luminyra/github/lane/cover-v4.webp" alt="A red car takes one branch of a fork in the road." width="200"><br><strong>lane</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/mint"><img src="https://images.luminyra.dev/luminyra/github/mint/cover.webp?v=1" alt="A certificate with a gold rosette and teal ribbons rests under a brass press." width="200"><br><strong>mint</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/disc"><img src="https://images.luminyra.dev/luminyra/github/disc/cover.webp" alt="A compass rests on a map with a dotted route leading to a pin." width="200"><br><strong>disc</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/mint"><img src="https://images.luminyra.dev/luminyra/github/mint/cover-v4.webp" alt="A sprig of mint and a leaf print on a card tied with green ribbon." width="200"><br><strong>mint</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/disc"><img src="https://images.luminyra.dev/luminyra/github/disc/cover-v4.webp" alt="A compass rose and a dotted path cross a paper map." width="200"><br><strong>disc</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/resil"><img src="https://images.luminyra.dev/luminyra/github/resil/cover.webp" alt="A spring-return circuit breaker with separated copper contacts and a timer." width="200"><br><strong>resil</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover.webp?v=1" alt="A teal-handled brass stamp beside a wax-sealed card on a walnut stand." width="200"><br><strong>seal</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover-v4.webp" alt="A checkmark in a wax seal marks a signed letter." width="200"><br><strong>seal</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/cask"><img src="https://images.luminyra.dev/luminyra/github/cask/cover.webp" alt="A teal cask with brass hoops stands beside an open ledger and two record cards." width="200"><br><strong>cask</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/cask"><img src="https://images.luminyra.dev/luminyra/github/cask/cover-v4.webp" alt="Three index cards sit inside an open wooden cask." width="200"><br><strong>cask</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/memo"><img src="https://images.luminyra.dev/luminyra/github/memo/cover.webp" alt="A golden key rests in an olive cache slot connected to request tags." width="200"><br><strong>memo</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/dove"><img src="https://images.luminyra.dev/luminyra/github/dove/cover.webp" alt="A wooden dove carries a sealed letter above a walnut mail sorter." width="200"><br><strong>dove</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/hail"><img src="https://images.luminyra.dev/luminyra/github/hail/cover.webp" alt="A brass bell on a walnut base stands beside two envelopes, one sealed with wax." width="200"><br><strong>hail</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/dove"><img src="https://images.luminyra.dev/luminyra/github/dove/cover-v4.webp" alt="A carrier dove flies along a dotted route with a letter." width="200"><br><strong>dove</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/hail"><img src="https://images.luminyra.dev/luminyra/github/hail/cover-v4.webp" alt="A ringing handbell sends a sequence of echoes across the page." width="200"><br><strong>hail</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/silo"><img src="https://images.luminyra.dev/luminyra/github/silo/cover.webp" alt="A row of grain silos." width="200"><br><strong>silo</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/moor"><img src="https://images.luminyra.dev/luminyra/github/moor/cover.webp" alt="Small boats moored along a quay, each tied to its own bollard." width="200"><br><strong>moor</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/ordo"><img src="https://images.luminyra.dev/luminyra/github/ordo/cover.webp" alt="A teal counter with a brass lever sits beside a stack of tickets." width="200"><br><strong>ordo</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/beam"><img src="https://images.luminyra.dev/luminyra/github/beam/cover.webp" alt="A radio transmitter sends a signal beside a small envelope." width="200"><br><strong>beam</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/silo"><img src="https://images.luminyra.dev/luminyra/github/silo/cover-v4.webp" alt="Two grain silos share an overhead loading structure." width="200"><br><strong>silo</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/moor"><img src="https://images.luminyra.dev/luminyra/github/moor/cover-v4.webp" alt="Two lifelines reach a striped lifebuoy from opposite sides." width="200"><br><strong>moor</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/ordo"><img src="https://images.luminyra.dev/luminyra/github/ordo/cover-v4.webp" alt="A perforated strip keeps a run of tickets in order." width="200"><br><strong>ordo</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/beam"><img src="https://images.luminyra.dev/luminyra/github/beam/cover-v4.webp" alt="A megaphone broadcasts a notification in widening waves." width="200"><br><strong>beam</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/comb"><img src="https://images.luminyra.dev/luminyra/github/comb/cover.webp" alt="A brass comb rests on a note with one word masked in coral." width="200"><br><strong>comb</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover.webp?v=1" alt="A lighthouse overlooks a teal tugboat moored at a wooden quay." width="200"><br><strong>quay</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover.webp" alt="A brass lock cylinder and a matching teal-inlaid key rest on a walnut tray." width="200"><br><strong>ward</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover.webp" alt="A fan of color swatches beside light and dark sample cards and a teal pencil." width="200"><br><strong>theme</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/comb"><img src="https://images.luminyra.dev/luminyra/github/comb/cover-v4.webp" alt="A red comb separates strands of blue thread." width="200"><br><strong>comb</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover-v4.webp" alt="A lighthouse guides a paper boat." width="200"><br><strong>quay</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover-v4.webp" alt="An open padlock rests above two identity cards." width="200"><br><strong>ward</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover-v4.webp" alt="A fan of paint swatches sits beside a two-tone brush stroke." width="200"><br><strong>theme</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/loom/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/loom/cover.webp" alt="A wooden shuttle rests on a teal, cream and coral textile woven on a small hand loom." width="200"><br><strong>loom</strong> · Demo</a></td>
-    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/toll/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/toll/cover.webp" alt="Two brass coins sit beside a vintage adding machine with a curled receipt." width="200"><br><strong>toll</strong> · Demo</a></td>
-    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/weir/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/weir/cover.webp" alt="Water flows beneath a miniature sluice gate between two teal posts." width="200"><br><strong>weir</strong> · Demo</a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/loom"><img src="https://images.luminyra.dev/luminyra/github/loom/cover-v4.webp" alt="A shuttle weaves separate threads into a patterned cloth." width="200"><br><strong>loom</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/toll"><img src="https://images.luminyra.dev/luminyra/github/toll/cover-v4.webp" alt="An abacus and a folded receipt illustrate usage-based pricing." width="200"><br><strong>toll</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/weir"><img src="https://images.luminyra.dev/luminyra/github/weir/cover-v4.webp" alt="Water spills over a stone weir as a red leaf floats downstream." width="200"><br><strong>weir</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/pier"><img src="https://images.luminyra.dev/luminyra/github/pier/cover-v4.webp" alt="A mooring line stays looped around a red bollard as the water moves." width="200"><br><strong>pier</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/lark"><img src="https://images.luminyra.dev/luminyra/github/lark/cover-v4.webp" alt="A singing skylark sends speech bubbles along a curved line like musical notes." width="200"><br><strong>lark</strong></a></td>
   </tr>
 </table>
 
