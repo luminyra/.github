@@ -63,6 +63,13 @@
     <td align="center"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover.webp" alt="A teal-handled brass stamp beside a wax-sealed card on a walnut stand." width="360"><br><strong>seal</strong></a></td>
     <td align="center"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover.webp" alt="A fan of color swatches beside light and dark sample cards and a teal pencil." width="360"><br><strong>theme</strong></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/lane"><img src="https://images.luminyra.dev/luminyra/github/lane/cover.webp?v=1" alt="A lever directs a single brass track onto one of two branches on a walnut base." width="360"><br><strong>lane</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/mint"><img src="https://images.luminyra.dev/luminyra/github/mint/cover.webp?v=1" alt="A certificate with a gold rosette and teal ribbons rests under a brass press." width="360"><br><strong>mint</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover.webp?v=1" alt="A lighthouse overlooks a teal tugboat moored at a wooden quay." width="360"><br><strong>quay</strong></a></td>
+  </tr>
 </table>
 
 <br>
@@ -93,6 +100,9 @@
 | Sign and verify JWTs and publish public keys | [**seal**](https://github.com/luminyra/seal) |
 | Manage app accounts and sign users in | [**ward**](https://github.com/luminyra/ward) |
 | Style light and dark interfaces with shared CSS tokens | [**theme**](https://github.com/luminyra/theme) |
+| Route and balance HTTP and gRPC requests in a Go reverse proxy | [**lane**](https://github.com/luminyra/lane) |
+| Select and reload TLS certificates without restarting a service | [**mint**](https://github.com/luminyra/mint) |
+| Expose gRPC services to HTTP clients through a configurable API gateway | [**quay**](https://github.com/luminyra/quay) |
 
 Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`. The `trans` root module uses the standard library, errs, and veto.
 
