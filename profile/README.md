@@ -55,6 +55,14 @@
     <td align="center"><a href="https://github.com/luminyra/veto"><img src="https://images.luminyra.dev/luminyra/github/veto/cover.webp" alt="A brass go/no-go gauge on a walnut stand beside form cards, one flagged with a coral tab." width="360"><br><strong>veto</strong></a></td>
     <td align="center"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover.webp" alt="A brass lock cylinder and a matching teal-inlaid key rest on a walnut tray." width="360"><br><strong>ward</strong></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/disc"><img src="https://images.luminyra.dev/luminyra/github/disc/cover.webp" alt="A compass rests on a map with a dotted route leading to a pin." width="360"><br><strong>disc</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/dove"><img src="https://images.luminyra.dev/luminyra/github/dove/cover.webp" alt="A wooden dove carries a sealed letter above a walnut mail sorter." width="360"><br><strong>dove</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover.webp" alt="A teal-handled brass stamp beside a wax-sealed card on a walnut stand." width="360"><br><strong>seal</strong></a></td>
+    <td align="center"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover.webp" alt="A fan of color swatches beside light and dark sample cards and a teal pencil." width="360"><br><strong>theme</strong></a></td>
+  </tr>
 </table>
 
 <br>
@@ -80,12 +88,17 @@
 | Write plain HTTP handlers, serve gRPC, and expose gRPC services to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
 | Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
+| Discover ready service instances and track changes to their addresses | [**disc**](https://github.com/luminyra/disc) |
+| Deliver events to consumer groups and retry failed deliveries | [**dove**](https://github.com/luminyra/dove) |
+| Sign and verify JWTs and publish public keys | [**seal**](https://github.com/luminyra/seal) |
+| Manage app accounts and sign users in | [**ward**](https://github.com/luminyra/ward) |
+| Style light and dark interfaces with shared CSS tokens | [**theme**](https://github.com/luminyra/theme) |
 
 Third-party SDKs live only in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`. The `trans` root module uses the standard library, errs, and veto.
 
 ## Get started
 
-Each library is its own module. Add the one you need:
+Each Go library is its own module. Add the one you need:
 
 ```sh
 go get github.com/luminyra/coll@latest
