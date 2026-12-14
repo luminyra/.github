@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <b>Small Go libraries that each do one job, and two services built from them.</b>
+  <b>Small Go libraries that each do one job, and services built from them.</b>
   <br>
   <sub>Generic methods&nbsp;&nbsp;·&nbsp;&nbsp;Iterators&nbsp;&nbsp;·&nbsp;&nbsp;Standard library first&nbsp;&nbsp;·&nbsp;&nbsp;Benchmarked</sub>
 </p>
@@ -72,14 +72,22 @@
 | Send push notifications through APNs, FCM and WNS | [**beam**](https://github.com/luminyra/beam) |
 | Find, mask or replace listed words in text | [**comb**](https://github.com/luminyra/comb) |
 
+### Model APIs
+
+| I want to… | Use |
+| :-- | :-- |
+| Translate requests and streams between model APIs | [**loom** demo](https://images.luminyra.dev/luminyra/github/loom/demo.webp) |
+| Calculate the price of a request and enforce spending limits | [**toll** demo](https://images.luminyra.dev/luminyra/github/toll/demo.webp) |
+
 ## Ready to run
 
-Two services built from these libraries. You run them; you don't import them.
+These services use the libraries above. Each runs as a standalone program.
 
 | I want to… | Run |
 | :-- | :-- |
 | Put an API gateway in front of gRPC services, configured by one YAML file | [**quay**](https://github.com/luminyra/quay) |
 | Sign your apps’ users in with email and password | [**ward**](https://github.com/luminyra/ward) |
+| Route model calls for a team and track spending per member | [**weir** demo](https://images.luminyra.dev/luminyra/github/weir/demo.webp) |
 
 For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens.
 
@@ -127,14 +135,14 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/tick"><img src="https://images.luminyra.dev/luminyra/github/tick/cover.webp" alt="A wind-up timer with a coral pointer, exposed brass ratchet and winding key." width="200"><br><strong>tick</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/glot"><img src="https://images.luminyra.dev/luminyra/github/glot/cover.webp" alt="A bound dictionary with a coral bookmark and two brass speech bubbles." width="200"><br><strong>glot</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/trans"><img src="https://images.luminyra.dev/luminyra/github/trans/cover.webp" alt="A hand-drawn four-way splitter on paper, with a brass turntable on a blue base and two colored blocks." width="200"><br><strong>trans</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/trans"><img src="https://images.luminyra.dev/luminyra/github/trans/cover.webp?v=1" alt="A hand-drawn four-way splitter on paper, with a brass turntable on a blue base and two colored blocks." width="200"><br><strong>trans</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/lane"><img src="https://images.luminyra.dev/luminyra/github/lane/cover.webp?v=1" alt="A lever directs a single brass track onto one of two branches on a walnut base." width="200"><br><strong>lane</strong></a></td>
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/mint"><img src="https://images.luminyra.dev/luminyra/github/mint/cover.webp?v=1" alt="A certificate with a gold rosette and teal ribbons rests under a brass press." width="200"><br><strong>mint</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/disc"><img src="https://images.luminyra.dev/luminyra/github/disc/cover.webp" alt="A compass rests on a map with a dotted route leading to a pin." width="200"><br><strong>disc</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/resil"><img src="https://images.luminyra.dev/luminyra/github/resil/cover.webp" alt="A spring-return circuit breaker with separated copper contacts and a timer." width="200"><br><strong>resil</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover.webp" alt="A teal-handled brass stamp beside a wax-sealed card on a walnut stand." width="200"><br><strong>seal</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/seal"><img src="https://images.luminyra.dev/luminyra/github/seal/cover.webp?v=1" alt="A teal-handled brass stamp beside a wax-sealed card on a walnut stand." width="200"><br><strong>seal</strong></a></td>
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/cask"><img src="https://images.luminyra.dev/luminyra/github/cask/cover.webp" alt="A teal cask with brass hoops stands beside an open ledger and two record cards." width="200"><br><strong>cask</strong></a></td>
@@ -153,6 +161,11 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover.webp?v=1" alt="A lighthouse overlooks a teal tugboat moored at a wooden quay." width="200"><br><strong>quay</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover.webp" alt="A brass lock cylinder and a matching teal-inlaid key rest on a walnut tray." width="200"><br><strong>ward</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover.webp" alt="A fan of color swatches beside light and dark sample cards and a teal pencil." width="200"><br><strong>theme</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/loom/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/loom/cover.webp" alt="A wooden shuttle rests on a teal, cream and coral textile woven on a small hand loom." width="200"><br><strong>loom</strong> · Demo</a></td>
+    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/toll/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/toll/cover.webp" alt="Two brass coins sit beside a vintage adding machine with a curled receipt." width="200"><br><strong>toll</strong> · Demo</a></td>
+    <td align="center" width="25%"><a href="https://images.luminyra.dev/luminyra/github/weir/demo.webp"><img src="https://images.luminyra.dev/luminyra/github/weir/cover.webp" alt="Water flows beneath a miniature sluice gate between two teal posts." width="200"><br><strong>weir</strong> · Demo</a></td>
   </tr>
 </table>
 
