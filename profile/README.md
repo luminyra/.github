@@ -173,10 +173,17 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/loom"><img src="https://images.luminyra.dev/luminyra/github/loom/cover-v4.webp" alt="A shuttle weaves separate threads into a patterned cloth." width="200"><br><strong>loom</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/toll"><img src="https://images.luminyra.dev/luminyra/github/toll/cover-v4.webp" alt="An abacus and a folded receipt illustrate usage-based pricing." width="200"><br><strong>toll</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/weir"><img src="https://images.luminyra.dev/luminyra/github/weir/cover-v4.webp" alt="Water spills over a stone weir as a red leaf floats downstream." width="200"><br><strong>weir</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/dock"><img src="https://images.luminyra.dev/luminyra/github/dock/cover.webp" alt="A wrench and a red-handled screwdriver sit in a blue toolbox." width="200"><br><strong>dock</strong></a></td>
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/pier"><img src="https://images.luminyra.dev/luminyra/github/pier/cover-v4.webp" alt="A mooring line stays looped around a red bollard as the water moves." width="200"><br><strong>pier</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/lark"><img src="https://images.luminyra.dev/luminyra/github/lark/cover-v4.webp" alt="A singing skylark sends speech bubbles along a curved line like musical notes." width="200"><br><strong>lark</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/crew"><img src="https://images.luminyra.dev/luminyra/github/crew/cover.webp" alt="Two striped oars cross above a swirl of water." width="200"><br><strong>crew</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/tide"><img src="https://images.luminyra.dev/luminyra/github/tide/cover.webp" alt="Drops fall into a curling wave in a brass hourglass." width="200"><br><strong>tide</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/lore"><img src="https://images.luminyra.dev/luminyra/github/lore/cover.webp" alt="A magnifying glass picks out a highlighted passage in an open book." width="200"><br><strong>lore</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/wake"><img src="https://images.luminyra.dev/luminyra/github/wake/cover.webp" alt="A red paper boat leaves a curved blue wake and a trail of gold flecks." width="200"><br><strong>wake</strong></a></td>
   </tr>
 </table>
 
