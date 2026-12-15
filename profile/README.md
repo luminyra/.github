@@ -37,6 +37,7 @@
 | Wire up services by type and close them in order | [**ioc**](https://github.com/luminyra/ioc) |
 | Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
 | Load configuration from defaults, files, environment variables and flags | [**conf**](https://github.com/luminyra/conf) |
+| Turn features on gradually, run A/B tests and pick versions per caller with feature flags | [**vane**](https://github.com/luminyra/vane) |
 | Redact, sample or route `log/slog` output, and log HTTP requests | [**sl**](https://github.com/luminyra/sl) |
 | Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
