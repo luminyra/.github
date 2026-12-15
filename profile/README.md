@@ -196,7 +196,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/lore"><img src="https://images.luminyra.dev/luminyra/github/lore/cover.webp" alt="A magnifying glass picks out a highlighted passage in an open book." width="200"><br><strong>lore</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/wake"><img src="https://images.luminyra.dev/luminyra/github/wake/cover.webp" alt="A red paper boat leaves a curved blue wake and a trail of gold flecks." width="200"><br><strong>wake</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/vane"><img src="https://images.luminyra.dev/luminyra/github/vane/cover.webp" alt="A rooster with an indigo tail turns on a brass weather vane as leaves swirl past." width="200"><br><strong>vane</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/vane"><img src="https://images.luminyra.dev/luminyra/github/vane/cover-v6.webp" alt="A red pennant streams from a brass weather vane pointing up and to the right." width="200"><br><strong>vane</strong></a></td>
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/amber/"><img src="https://images.luminyra.dev/luminyra/github/amber/cover.webp" alt="A red fern frond lies inside a polished piece of amber." width="200"><br><strong>amber</strong></a></td>
   </tr>
   <tr>
