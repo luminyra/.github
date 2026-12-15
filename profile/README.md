@@ -85,6 +85,17 @@
 | Calculate the price of a request and enforce spending limits | [**toll**](https://github.com/luminyra/toll) |
 | Serve your service's actions to AI agents as MCP tools, with approval for risky calls | [**dock**](https://github.com/luminyra/dock) |
 
+## Local previews
+
+These projects run from the Luminyra workspace. The links open their documentation.
+
+| I want to… | Use |
+| :-- | :-- |
+| Correct stored facts and check who can recall them | [**amber**](https://luminyra.dev/en/docs/amber/) |
+| Lease sandboxes and reclaim capacity after confirmed deletion | [**atoll**](https://luminyra.dev/en/docs/atoll/) |
+| Let agents list issues for an approved repository without receiving its credential | [**coffer**](https://luminyra.dev/en/docs/coffer/) |
+| Create and track sandbox instances across OpenSandbox and Fly Machines | [**isle**](https://luminyra.dev/en/docs/isle/) |
+
 ## Ready to run
 
 These services use the libraries above. Each runs as a standalone program.
@@ -186,6 +197,12 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/lore"><img src="https://images.luminyra.dev/luminyra/github/lore/cover.webp" alt="A magnifying glass picks out a highlighted passage in an open book." width="200"><br><strong>lore</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/wake"><img src="https://images.luminyra.dev/luminyra/github/wake/cover.webp" alt="A red paper boat leaves a curved blue wake and a trail of gold flecks." width="200"><br><strong>wake</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/vane"><img src="https://images.luminyra.dev/luminyra/github/vane/cover.webp" alt="A rooster with an indigo tail turns on a brass weather vane as leaves swirl past." width="200"><br><strong>vane</strong></a></td>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/amber/"><img src="https://images.luminyra.dev/luminyra/github/amber/cover.webp" alt="A red fern frond lies inside a polished piece of amber." width="200"><br><strong>amber</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/atoll/"><img src="https://images.luminyra.dev/luminyra/github/atoll/cover.webp" alt="A red sailboat enters a turquoise lagoon through a gap in the reef." width="200"><br><strong>atoll</strong></a></td>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/coffer/"><img src="https://images.luminyra.dev/luminyra/github/coffer/cover.webp" alt="A paper ticket hangs from a locked indigo chest." width="200"><br><strong>coffer</strong></a></td>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/isle/"><img src="https://images.luminyra.dev/luminyra/github/isle/cover.webp" alt="A pine and a red pennant stand on a small island above the waves." width="200"><br><strong>isle</strong></a></td>
   </tr>
 </table>
 
