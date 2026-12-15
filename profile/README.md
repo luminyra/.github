@@ -61,6 +61,7 @@
 | I want to… | Use |
 | :-- | :-- |
 | Query typed rows and run transactions or SQL migrations on `database/sql` | [**cask**](https://github.com/luminyra/cask) |
+| Track prepaid credit with double-entry transfers, holds and captures | [**book**](https://github.com/luminyra/book) |
 | Cache slow database or API lookups | [**memo**](https://github.com/luminyra/memo) |
 | Deliver events to consumer groups and retry failed deliveries | [**dove**](https://github.com/luminyra/dove) |
 | Send signed webhooks from a PostgreSQL queue, with retries per tenant | [**hail**](https://github.com/luminyra/hail) |
@@ -95,6 +96,8 @@ These projects run from the Luminyra workspace. The links open their documentati
 | Lease sandboxes and reclaim capacity after confirmed deletion | [**atoll**](https://luminyra.dev/en/docs/atoll/) |
 | Let agents list issues for an approved repository without receiving its credential | [**coffer**](https://luminyra.dev/en/docs/coffer/) |
 | Create and track sandbox instances across OpenSandbox and Fly Machines | [**isle**](https://luminyra.dev/en/docs/isle/) |
+| Handle Stripe payments, refunds and prepaid credit | [**till**](https://luminyra.dev/en/docs/till/) |
+| Schedule notifications around quiet hours and channel preferences | [**bell**](https://luminyra.dev/en/docs/bell/) |
 
 ## Ready to run
 
@@ -203,6 +206,11 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/atoll/"><img src="https://images.luminyra.dev/luminyra/github/atoll/cover.webp" alt="A red sailboat enters a turquoise lagoon through a gap in the reef." width="200"><br><strong>atoll</strong></a></td>
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/coffer/"><img src="https://images.luminyra.dev/luminyra/github/coffer/cover.webp" alt="A paper ticket hangs from a locked indigo chest." width="200"><br><strong>coffer</strong></a></td>
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/isle/"><img src="https://images.luminyra.dev/luminyra/github/isle/cover.webp" alt="A pine and a red pennant stand on a small island above the waves." width="200"><br><strong>isle</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/book"><img src="https://images.luminyra.dev/luminyra/github/book/cover.webp" alt="An open account book with a ribbon between two balanced pages." width="200"><br><strong>book</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/till/"><img src="https://images.luminyra.dev/luminyra/github/till/cover.webp" alt="A brass cash register with its drawer open and three coins on the counter." width="200"><br><strong>till</strong></a></td>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/bell/"><img src="https://images.luminyra.dev/luminyra/github/bell/cover.webp" alt="Envelopes fan out from a brass bell with a red bow." width="200"><br><strong>bell</strong></a></td>
   </tr>
 </table>
 
