@@ -41,6 +41,8 @@
 | Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
 | Translate messages and select plural forms for the reader’s language | [**glot**](https://github.com/luminyra/glot) |
+| Run durable processes that wait for an approval, a remote execution or a deadline | [**tide**](https://github.com/luminyra/tide) |
+| Send commands to remote executors and collect their results across crashes and reconnects | [**crew**](https://github.com/luminyra/crew) |
 
 ### APIs and traffic
 
@@ -62,6 +64,8 @@
 | Deliver events to consumer groups and retry failed deliveries | [**dove**](https://github.com/luminyra/dove) |
 | Send signed webhooks from a PostgreSQL queue, with retries per tenant | [**hail**](https://github.com/luminyra/hail) |
 | Store objects in S3-compatible storage and presign direct uploads | [**silo**](https://github.com/luminyra/silo) |
+| Keep tamper-evident audit trails, written in the same transaction as the change | [**wake**](https://github.com/luminyra/wake) |
+| Search chats, documents and agent memories in PostgreSQL, Chinese included, with access control | [**lore**](https://github.com/luminyra/lore) |
 
 ### Chat and notifications
 
@@ -72,12 +76,13 @@
 | Send push notifications through APNs, FCM and WNS | [**beam**](https://github.com/luminyra/beam) |
 | Find, mask or replace listed words in text | [**comb**](https://github.com/luminyra/comb) |
 
-### Model APIs
+### Models and agents
 
 | I want to… | Use |
 | :-- | :-- |
 | Translate requests and streams between model APIs | [**loom**](https://github.com/luminyra/loom) |
 | Calculate the price of a request and enforce spending limits | [**toll**](https://github.com/luminyra/toll) |
+| Serve your service's actions to AI agents as MCP tools, with approval for risky calls | [**dock**](https://github.com/luminyra/dock) |
 
 ## Ready to run
 
