@@ -96,8 +96,6 @@ These projects run from the Luminyra workspace. The links open their documentati
 | Lease sandboxes and reclaim capacity after confirmed deletion | [**atoll**](https://luminyra.dev/en/docs/atoll/) |
 | Let agents list issues for an approved repository without receiving its credential | [**coffer**](https://luminyra.dev/en/docs/coffer/) |
 | Create and track sandbox instances across OpenSandbox and Fly Machines | [**isle**](https://luminyra.dev/en/docs/isle/) |
-| Handle Stripe payments, refunds and prepaid credit | [**till**](https://luminyra.dev/en/docs/till/) |
-| Schedule notifications around quiet hours and channel preferences | [**bell**](https://luminyra.dev/en/docs/bell/) |
 
 ## Ready to run
 
@@ -110,6 +108,8 @@ These services use the libraries above. Each runs as a standalone program.
 | Route model calls for a team and track spending per member | [**weir**](https://github.com/luminyra/weir) |
 | Keep client connections open and forward commands over NATS | [**pier**](https://github.com/luminyra/pier) |
 | Store and deliver chat messages and sync devices after a disconnect | [**lark**](https://github.com/luminyra/lark) |
+| Handle Stripe payments, refunds and prepaid credit | [**till**](https://github.com/luminyra/till) |
+| Schedule notifications around quiet hours and channel preferences | [**bell**](https://github.com/luminyra/bell) |
 
 For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens.
 
@@ -209,8 +209,8 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/book"><img src="https://images.luminyra.dev/luminyra/github/book/cover.webp" alt="An open account book with a ribbon between two balanced pages." width="200"><br><strong>book</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/till/"><img src="https://images.luminyra.dev/luminyra/github/till/cover.webp" alt="A brass cash register with its drawer open and three coins on the counter." width="200"><br><strong>till</strong></a></td>
-    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/bell/"><img src="https://images.luminyra.dev/luminyra/github/bell/cover.webp" alt="Envelopes fan out from a brass bell with a red bow." width="200"><br><strong>bell</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/till"><img src="https://images.luminyra.dev/luminyra/github/till/cover.webp" alt="A brass cash register with its drawer open and three coins on the counter." width="200"><br><strong>till</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/bell"><img src="https://images.luminyra.dev/luminyra/github/bell/cover.webp" alt="Envelopes fan out from a brass bell with a red bow." width="200"><br><strong>bell</strong></a></td>
   </tr>
 </table>
 
