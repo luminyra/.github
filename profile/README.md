@@ -85,6 +85,7 @@
 | Translate requests and streams between model APIs | [**loom**](https://github.com/luminyra/loom) |
 | Calculate the price of a request and enforce spending limits | [**toll**](https://github.com/luminyra/toll) |
 | Serve your service's actions to AI agents as MCP tools, with approval for risky calls | [**dock**](https://github.com/luminyra/dock) |
+| Run a coding agent that resumes after crashes and asks before risky tool calls | [**keel**](https://github.com/luminyra/keel) |
 
 ## Local previews
 
