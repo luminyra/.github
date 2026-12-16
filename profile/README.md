@@ -212,6 +212,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/till"><img src="https://images.luminyra.dev/luminyra/github/till/cover.webp" alt="A brass cash register with its drawer open and three coins on the counter." width="200"><br><strong>till</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/bell"><img src="https://images.luminyra.dev/luminyra/github/bell/cover.webp" alt="Envelopes fan out from a brass bell with a red bow." width="200"><br><strong>bell</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/keel"><img src="https://images.luminyra.dev/luminyra/github/keel/cover.webp" alt="A wooden sailboat with a coral sail and a deep teal keel visible below the waterline." width="200"><br><strong>keel</strong></a></td>
   </tr>
 </table>
 
