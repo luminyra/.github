@@ -44,6 +44,7 @@
 | Translate messages and select plural forms for the reader’s language | [**glot**](https://github.com/luminyra/glot) |
 | Run durable processes that wait for an approval, a remote execution or a deadline | [**tide**](https://github.com/luminyra/tide) |
 | Send commands to remote executors and collect their results across crashes and reconnects | [**crew**](https://github.com/luminyra/crew) |
+| Write typed command and query handlers whose events reach the outbox in the same transaction | [**writ**](https://github.com/luminyra/writ) |
 
 ### APIs and traffic
 
@@ -112,7 +113,7 @@ These services use the libraries above. Each runs as a standalone program.
 | Handle Stripe payments, refunds and prepaid credit | [**till**](https://github.com/luminyra/till) |
 | Schedule notifications around quiet hours and channel preferences | [**bell**](https://github.com/luminyra/bell) |
 
-For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens.
+For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens, and [**sail**](https://github.com/luminyra/sail) is the Dart and Flutter client for ward, pier, lark and till.
 
 Library packages import only the standard library and other Luminyra modules. Third-party SDKs live in optional sub-modules with their own `go.mod`, such as `obs/telemetry` (OpenTelemetry) and `dove/nats` (nats.go). gRPC and Protobuf live in `trans/rpc` and `trans/rest`; the `trans` root module uses only errs, resil and veto.
 
@@ -213,6 +214,10 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/till"><img src="https://images.luminyra.dev/luminyra/github/till/cover.webp" alt="A brass cash register with its drawer open and three coins on the counter." width="200"><br><strong>till</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/bell"><img src="https://images.luminyra.dev/luminyra/github/bell/cover.webp" alt="Envelopes fan out from a brass bell with a red bow." width="200"><br><strong>bell</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/keel"><img src="https://images.luminyra.dev/luminyra/github/keel/cover.webp" alt="A wooden sailboat with a coral sail and a deep teal keel visible below the waterline." width="200"><br><strong>keel</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/writ"><img src="https://images.luminyra.dev/luminyra/github/writ/cover.webp" alt="A blue quill signs a scroll with a red wax seal." width="200"><br><strong>writ</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/sail"><img src="https://images.luminyra.dev/luminyra/github/sail/cover.webp" alt="A paper boat with a coral sail rides a blue wave, trailing a dotted line." width="200"><br><strong>sail</strong></a></td>
   </tr>
 </table>
 
