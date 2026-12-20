@@ -97,7 +97,7 @@ These projects run from the Luminyra workspace. The links open their documentati
 | Correct stored facts and check who can recall them | [**amber**](https://luminyra.dev/en/docs/amber/) |
 | Lease sandboxes and reclaim capacity after confirmed deletion | [**atoll**](https://luminyra.dev/en/docs/atoll/) |
 | Let agents list issues for an approved repository without receiving its credential | [**coffer**](https://luminyra.dev/en/docs/coffer/) |
-| Create and track sandbox instances across OpenSandbox and Fly Machines | [**isle**](https://luminyra.dev/en/docs/isle/) |
+| Create and track sandbox instances through provider contracts, with an OpenSandbox adapter | [**isle**](https://luminyra.dev/en/docs/isle/) |
 
 ## Ready to run
 
