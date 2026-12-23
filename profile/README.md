@@ -25,10 +25,12 @@
 | Attach error codes, typed context and stack traces to errors | [**errs**](https://github.com/luminyra/errs) |
 | Filter, transform and group collections with lazy pipelines | [**coll**](https://github.com/luminyra/coll) |
 | Handle missing values and chain steps that can fail | [**fp**](https://github.com/luminyra/fp) |
+| Calculate taxes and split payments in whole minor units | [**coin**](https://github.com/luminyra/coin) |
 | Combine event streams from channels, timers or iterators | [**rx**](https://github.com/luminyra/rx) |
 | Limit concurrent work, queue jobs or share in-flight results | [**conc**](https://github.com/luminyra/conc) |
 | Read and write JSON, TOML and YAML with the standard library alone | [**codec**](https://github.com/luminyra/codec) |
 | Validate requests and configuration with reusable Go functions | [**veto**](https://github.com/luminyra/veto) |
+| Create typed IDs, readable short codes and check digits | [**mark**](https://github.com/luminyra/mark) |
 
 ### Building a service
 
@@ -37,10 +39,12 @@
 | Wire up services by type and close them in order | [**ioc**](https://github.com/luminyra/ioc) |
 | Start, health-check and gracefully shut down a service's components | [**srv**](https://github.com/luminyra/srv) |
 | Load configuration from defaults, files, environment variables and flags | [**conf**](https://github.com/luminyra/conf) |
+| Coordinate workers with renewable leases and fencing tokens | [**lock**](https://github.com/luminyra/lock) |
 | Turn features on gradually, run A/B tests and pick versions per caller with feature flags | [**vane**](https://github.com/luminyra/vane) |
 | Redact, sample or route `log/slog` output, and log HTTP requests | [**sl**](https://github.com/luminyra/sl) |
 | Correlate logs with traces, and add OpenTelemetry to HTTP and gRPC calls | [**obs**](https://github.com/luminyra/obs) |
 | Run jobs on intervals, calendar times or cron schedules | [**tick**](https://github.com/luminyra/tick) |
+| Calculate billing cycles, recurring dates, business days and overnight windows | [**dial**](https://github.com/luminyra/dial) |
 | Translate messages and select plural forms for the reader’s language | [**glot**](https://github.com/luminyra/glot) |
 | Run durable processes that wait for an approval, a remote execution or a deadline | [**tide**](https://github.com/luminyra/tide) |
 | Send commands to remote executors and collect their results across crashes and reconnects | [**crew**](https://github.com/luminyra/crew) |
@@ -51,17 +55,22 @@
 | I want to… | Use |
 | :-- | :-- |
 | Write HTTP handlers, serve gRPC, and expose it to browsers over HTTP/JSON, SSE and WebSocket | [**trans**](https://github.com/luminyra/trans) |
+| Replay duplicate requests and reject changed parameters under the same key | [**stamp**](https://github.com/luminyra/stamp) |
 | Route and balance HTTP and gRPC requests in a Go reverse proxy | [**lane**](https://github.com/luminyra/lane) |
 | Select and reload TLS certificates without restarting a service | [**mint**](https://github.com/luminyra/mint) |
 | Discover ready service instances and track changes to their addresses | [**disc**](https://github.com/luminyra/disc) |
 | Retry, circuit-break, cap, rate-limit and time out calls to unreliable services | [**resil**](https://github.com/luminyra/resil) |
 | Sign and verify JWTs and publish public keys | [**seal**](https://github.com/luminyra/seal) |
+| Check access by tenant, role and relationship and explain each decision | [**badge**](https://github.com/luminyra/badge) |
+| Mask sensitive data in logs and restore placeholders in model replies | [**veil**](https://github.com/luminyra/veil) |
 
 ### Data and events
 
 | I want to… | Use |
 | :-- | :-- |
 | Query typed rows and run transactions or SQL migrations on `database/sql` | [**cask**](https://github.com/luminyra/cask) |
+| Run the same filter in memory and SQL | [**sieve**](https://github.com/luminyra/sieve) |
+| Apply JSON patches to allowed paths and summarize field changes | [**delta**](https://github.com/luminyra/delta) |
 | Track prepaid credit with double-entry transfers, holds and captures | [**book**](https://github.com/luminyra/book) |
 | Cache slow database or API lookups | [**memo**](https://github.com/luminyra/memo) |
 | Deliver events to consumer groups and retry failed deliveries | [**dove**](https://github.com/luminyra/dove) |
@@ -218,6 +227,19 @@ Each README says when to use the library and how. The full API, with tested exam
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/sail"><img src="https://images.luminyra.dev/luminyra/github/sail/cover.webp" alt="A paper boat with a coral sail rides a blue wave, trailing a dotted line." width="200"><br><strong>sail</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/veil"><img src="https://images.luminyra.dev/luminyra/github/veil/cover.webp" alt="A flowing teal veil lifts to reveal a sealed letter." width="200"><br><strong>veil</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/coin"><img src="https://images.luminyra.dev/luminyra/github/coin/cover.webp" alt="A star coin stands between two stacks of coins." width="200"><br><strong>coin</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/stamp"><img src="https://images.luminyra.dev/luminyra/github/stamp/cover.webp" alt="A rubber stamp leaves a single check mark on an order slip beside an ink pad." width="200"><br><strong>stamp</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/mark"><img src="https://images.luminyra.dev/luminyra/github/mark/cover.webp" alt="A teal identification tag hangs from a parcel by a red cord." width="200"><br><strong>mark</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/delta"><img src="https://images.luminyra.dev/luminyra/github/delta/cover.webp" alt="A needle and spool sit beside a triangular patch stitched onto teal fabric." width="200"><br><strong>delta</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/dial"><img src="https://images.luminyra.dev/luminyra/github/dial/cover.webp" alt="A brass sundial on a stone slab casts a long blue shadow." width="200"><br><strong>dial</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/lock"><img src="https://images.luminyra.dev/luminyra/github/lock/cover.webp" alt="A red boat waits behind closed wooden gates in a narrow canal." width="200"><br><strong>lock</strong></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/sieve"><img src="https://images.luminyra.dev/luminyra/github/sieve/cover.webp" alt="A sieve holds red berries while fine grains fall into a blue bowl." width="200"><br><strong>sieve</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/badge"><img src="https://images.luminyra.dev/luminyra/github/badge/cover.webp" alt="A green light glows on the door reader beside a staff pass." width="200"><br><strong>badge</strong></a></td>
   </tr>
 </table>
 
