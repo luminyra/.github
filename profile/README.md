@@ -193,7 +193,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/comb"><img src="https://images.luminyra.dev/luminyra/github/comb/cover-v4.webp" alt="A red comb separates strands of blue thread." width="200"><br><strong>comb</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/quay"><img src="https://images.luminyra.dev/luminyra/github/quay/cover-v4.webp" alt="A lighthouse guides a paper boat." width="200"><br><strong>quay</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover-v4.webp" alt="An open padlock rests above two identity cards." width="200"><br><strong>ward</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/ward"><img src="https://images.luminyra.dev/luminyra/github/ward/cover.webp" alt="A brass lock cylinder and its key rest on a wooden stand." width="200"><br><strong>ward</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/theme"><img src="https://images.luminyra.dev/luminyra/github/theme/cover-v4.webp" alt="A fan of paint swatches sits beside a two-tone brush stroke." width="200"><br><strong>theme</strong></a></td>
   </tr>
   <tr>
