@@ -121,6 +121,7 @@ These services use the libraries above. Each runs as a standalone program.
 | Store and deliver chat messages and sync devices after a disconnect | [**lark**](https://github.com/luminyra/lark) |
 | Handle Stripe payments, refunds and prepaid credit | [**till**](https://github.com/luminyra/till) |
 | Schedule notifications around quiet hours and channel preferences | [**bell**](https://github.com/luminyra/bell) |
+| Manage feature flags, experiments and event collection | [**mast**](https://github.com/luminyra/mast) |
 
 For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens, and [**sail**](https://github.com/luminyra/sail) is the Dart and Flutter client for ward, pier, lark and till.
 
@@ -240,6 +241,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/sieve"><img src="https://images.luminyra.dev/luminyra/github/sieve/cover.webp" alt="A sieve holds red berries while fine grains fall into a blue bowl." width="200"><br><strong>sieve</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/badge"><img src="https://images.luminyra.dev/luminyra/github/badge/cover.webp" alt="A green light glows on the door reader beside a staff pass." width="200"><br><strong>badge</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/mast"><img src="https://images.luminyra.dev/luminyra/github/mast/cover.webp" alt="Two signal flags fly from the brass yardarm of a wooden mast." width="200"><br><strong>mast</strong></a></td>
   </tr>
 </table>
 
