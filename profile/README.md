@@ -244,10 +244,10 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/sieve"><img src="https://images.luminyra.dev/luminyra/github/sieve/cover.webp" alt="A sieve holds red berries while fine grains fall into a blue bowl." width="200"><br><strong>sieve</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/badge"><img src="https://images.luminyra.dev/luminyra/github/badge/cover.webp" alt="A green light glows on the door reader beside a staff pass." width="200"><br><strong>badge</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/mast"><img src="https://images.luminyra.dev/luminyra/github/mast/cover.webp" alt="Two signal flags fly from the brass yardarm of a wooden mast." width="200"><br><strong>mast</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/crate"><img src="https://images.luminyra.dev/luminyra/github/crate/cover.webp" alt="A wooden shipping crate with a teal cloth bundle rests on a low loading platform." width="200"><br><strong>crate</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/crate"><img src="https://images.luminyra.dev/luminyra/github/crate/cover-v2.webp" alt="Colored brushstrokes surround a wooden shipping crate holding a teal bundle on a low platform." width="200"><br><strong>crate</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/murmur"><img src="https://images.luminyra.dev/luminyra/github/murmur/cover.webp" alt="Three ceramic speech bubbles meet between lightly drawn arcs of color." width="200"><br><strong>murmur</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/murmur"><img src="https://images.luminyra.dev/luminyra/github/murmur/cover-v2.webp" alt="Colored arcs frame three ceramic speech bubbles in teal, coral and gold." width="200"><br><strong>murmur</strong></a></td>
   </tr>
 </table>
 
