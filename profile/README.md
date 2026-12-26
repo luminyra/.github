@@ -124,6 +124,9 @@ These services use the libraries above. Each runs as a standalone program.
 | Manage feature flags, experiments and event collection | [**mast**](https://github.com/luminyra/mast) |
 | Sign direct upload and download URLs and manage files | [**crate**](https://github.com/luminyra/crate) |
 | Serve posts, comments, reactions and audience-filtered feeds | [**murmur**](https://github.com/luminyra/murmur) |
+| Give agents access to approved plugin tools | [**berth**](https://github.com/luminyra/berth) |
+
+Use [**bridge**](https://github.com/luminyra/bridge) to manage services in one web console. Use [**tug**](https://github.com/luminyra/tug) to release Go modules, update dependent repositories and deploy services to Linux.
 
 For front ends, [**theme**](https://github.com/luminyra/theme) shares light and dark CSS tokens, and [**sail**](https://github.com/luminyra/sail) is the Dart and Flutter client for ward, pier, lark and till.
 
@@ -248,6 +251,9 @@ Each README says when to use the library and how. The full API, with tested exam
   </tr>
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/murmur"><img src="https://images.luminyra.dev/luminyra/github/murmur/cover-v2.webp" alt="Colored arcs frame three ceramic speech bubbles in teal, coral and gold." width="200"><br><strong>murmur</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/berth"><img src="https://images.luminyra.dev/luminyra/github/berth/cover.webp" alt="Two rowboats are tied to a wooden pier with one berth open." width="200"><br><strong>berth</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/bridge"><img src="https://images.luminyra.dev/luminyra/github/bridge/cover.webp" alt="A red arch spans a stream between two mossy rocks." width="200"><br><strong>bridge</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/tug"><img src="https://images.luminyra.dev/luminyra/github/tug/cover.webp" alt="A tugboat tows a barge carrying two wooden crates." width="200"><br><strong>tug</strong></a></td>
   </tr>
 </table>
 
