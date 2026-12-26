@@ -13,6 +13,10 @@ on:
         description: Install this version of buf before make check (empty to skip).
         type: string
         default: ''
+      bun-version:
+        description: Install this version of Bun before make check (empty to skip).
+        type: string
+        default: ''
       cache:
         description: Cache Go modules and builds; enable for repositories with a go.sum.
         type: boolean
@@ -52,6 +56,12 @@ jobs:
         run: |
           go install "github.com/bufbuild/buf/cmd/buf@$BUF_VERSION"
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Install Bun
+        if: inputs.bun-version != ''
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ inputs.bun-version }}
 
       - name: make check
         run: make check 2>&1 | tee "$RUNNER_TEMP/check.txt"
