@@ -252,6 +252,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://github.com/luminyra/murmur"><img src="https://images.luminyra.dev/luminyra/github/murmur/cover-v2.webp" alt="Colored arcs frame three ceramic speech bubbles in teal, coral and gold." width="200"><br><strong>murmur</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/berth"><img src="https://images.luminyra.dev/luminyra/github/berth/cover.webp" alt="Two rowboats are tied to a wooden pier with one berth open." width="200"><br><strong>berth</strong></a></td>
+    <td align="center" width="25%"><a href="https://github.com/luminyra/deck"><img src="https://images.luminyra.dev/luminyra/github/deck/cover.webp" alt="A wooden helm with a compass star, two gauges and a pair of red levers." width="200"><br><strong>deck</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/tug"><img src="https://images.luminyra.dev/luminyra/github/tug/cover.webp" alt="A tugboat tows a barge carrying two wooden crates." width="200"><br><strong>tug</strong></a></td>
   </tr>
 </table>
