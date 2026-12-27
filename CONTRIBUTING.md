@@ -48,6 +48,22 @@ For a change that affects performance, run `make bench` before and after, and in
 - Use current Go: generic methods, iterators, `errors.AsType`, `new(expr)` and other features of the supported Go versions.
 - Every exported identifier needs a doc comment in English that starts with its name. Use doc links such as `[Seq.Map]` when referring to other identifiers.
 
+### Database migrations
+
+See the [upgrade routes and preflight checks](MIGRATIONS.md) for older databases.
+
+Keep the names and bytes of migrations already on main, including comments.
+Add a higher version in the same directory. The shared workflow checks the
+previous files on pushes and pull requests. Cask also rejects a changed
+checksum or an out-of-order migration at startup.
+
+Test both a new database and an upgrade. On a disposable schema, run the
+previous migrations, insert representative rows, apply the new migrations
+twice and verify the rows and constraints. For rolling updates, deploy
+readers of the new format before writers. Document the oldest supported
+schema, any backfill, and how to restore a backup before releasing.
+Do not change a checksum to make an incompatible database start.
+
 ### Tests and examples
 
 - Add or update tests for every behavior change. Tests live next to the code they cover: `seq.go` is tested in `seq_test.go`.
@@ -61,3 +77,25 @@ For a change that affects performance, run `make bench` before and after, and in
 - Keep a pull request focused on one change, and do not mix refactoring with behavior changes.
 - Add a line under `## [Unreleased]` in `CHANGELOG.md` for every user-visible change.
 - By contributing, you agree that your contribution is licensed under the MIT License of the repository.
+
+### Idempotency
+
+Document what a key identifies, who can reuse it and how long it lasts.
+Choose the contract per operation. A unique key on a business row may
+be enough. No particular library is required.
+
+- For a payment, till rejects a reused key with changed parameters.
+  For a notification, bell returns the first notification with `duplicate`
+  when a valid request reuses the key in the same app.
+- Say whether a concurrent caller waits, gets a pending resource or
+  receives a retry hint as with `stamp.Do`. Keep the same operation ID.
+- If a provider's reply is lost, check the outcome before resubmitting
+  and reuse the provider key. With `stamp.Do`, wrap `stamp.ErrUncertain`
+  and reconcile on recovery. An expired lease does not prove failure.
+- Specify when a completed key becomes reusable after its TTL. During
+  deletion retention, murmur returns `MURMUR_NOT_FOUND` for a deleted post
+  and lark returns `LARK_GROUP_DISBANDED` for a disbanded group.
+
+Test concurrent calls, changed inputs, lost replies and both sides of expiry.
+Repeat after a permission change or deletion. Check the returned IDs and
+errors, persisted rows, events and provider effects across retries.

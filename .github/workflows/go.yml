@@ -1,9 +1,8 @@
 # Reusable CI for the Luminyra Go libraries. Each repository's ci.yml calls
 # it; the repository's `make check` is the single list of checks, so CI and
 # local runs cannot drift apart. That includes the `go fix` gate, which fails
-# when any module would change. On top of it this workflow runs one
-# organization-wide gate that needs the network: govulncheck must find no
-# reachable vulnerability in any module.
+# when any module would change. CI also checks existing migrations against
+# the base revision and runs govulncheck in every module.
 name: Go
 
 on:
@@ -40,7 +39,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Compare to the start of the push, including multi-commit pushes.
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Keep applied migrations immutable
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then exit 0; fi
+          # A rename counts as a deletion. cask also verifies the file name.
+          git diff --exit-code --name-status --no-renames --diff-filter=a "$BASE" HEAD -- \
+            ':(glob)**/migrations/*.sql' ':(exclude,glob)**/testdata/**' || {
+              echo "::error::Keep previous migrations unchanged and add a new numbered SQL file."
+              exit 1
+            }
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
