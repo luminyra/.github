@@ -1,0 +1,49 @@
+# Call only after the tagged version passes its checks. No repository
+# code runs with the token that can create releases.
+name: Publish
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish the verified version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^([[:alnum:]_.-]+/)*v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 0
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists."
+            exit 0
+          fi
+
+          flags=()
+          if [[ "$TAG" == */* ]]; then
+            flags+=(--latest=false)
+          fi
+          # Use the section naming this exact tag, including joint releases.
+          if gh api "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=$GITHUB_SHA" \
+              -H 'Accept: application/vnd.github.raw+json' > changelog; then
+            awk -v tag="\`$TAG\`" '
+              /^## / { if (found) exit; section=""; next }
+              /^Released as / && index($0, tag) { found=1 }
+              { section=section $0 ORS }
+              END { if (found) printf "%s", section }
+            ' changelog > notes
+          fi
+          if [[ -s notes ]]; then
+            flags+=(--notes-file notes)
+          else
+            flags+=(--generate-notes)
+          fi
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+            --verify-tag --title "$TAG" "${flags[@]}"

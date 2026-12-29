@@ -37,6 +37,8 @@ make examples   # run the examples
 
 Pushing a release tag (`v1.2.3`, or `dir/v1.2.3` for a sub-module) runs the [release check](.github/workflows/release.yml), which installs the tagged module through the public module proxy as a user would.
 
+After verification, the [publish workflow](.github/workflows/publish.yml) creates a GitHub Release for each final version. Name each tag in the changelog on a line beginning with “Released as”, enclosing each tag in backticks. Submodule releases never replace the latest root release. Keep verification read-only and grant write access only to the separate publish job.
+
 For a change that affects performance, run `make bench` before and after, and include the [benchstat](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat) comparison in the pull request.
 
 ## Guidelines
