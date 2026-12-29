@@ -257,7 +257,7 @@ Each README says when to use the library and how. The full API, with tested exam
   <tr>
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/beacon/"><img src="https://images.luminyra.dev/luminyra/github/beacon/cover.webp" alt="A red and white lighthouse above the waves." width="200"><br><strong>beacon</strong></a></td>
     <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/fleet/"><img src="https://images.luminyra.dev/luminyra/github/fleet/cover.webp" alt="Three sailboats with colorful sails." width="200"><br><strong>fleet</strong></a></td>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/parley"><img src="https://images.luminyra.dev/luminyra/github/parley/cover.webp" alt="Two brass speaking horns facing each other." width="200"><br><strong>parley</strong></a></td>
+    <td align="center" width="25%"><a href="https://luminyra.dev/en/docs/parley/"><img src="https://images.luminyra.dev/luminyra/github/parley/cover.webp" alt="Two brass speaking horns facing each other." width="200"><br><strong>parley</strong></a></td>
   </tr>
 </table>
 
