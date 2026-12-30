@@ -38,7 +38,7 @@ jobs:
           # The first push of a branch and a rewritten one have no base to compare to.
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]] && git cat-file -e "$BASE^{commit}"; then
             range="$BASE...HEAD"
-            if git diff --quiet "$range" -- clients/apple Package.swift; then apple=false; fi
+            if git diff --quiet "$range" -- sdk/swift Package.swift; then apple=false; fi
           fi
           echo "apple=$apple" >> "$GITHUB_OUTPUT"
 
@@ -55,7 +55,7 @@ jobs:
         run: |
           current=true
           compare() { diff -r ".generator/clients/$1" "$2" || current=false; }
-          for file in generate.mjs openapi.mjs runtime; do compare "$file" "clients/typescript/tool/$file"; done
+          for file in generate.mjs openapi.mjs runtime; do compare "$file" "sdk/typescript/tool/$file"; done
           if [[ -f clients/openapi.json ]]; then compare contract_test.go clients/contract_test.go; fi
           if [[ "$current" == false ]]; then
             echo "::error::Run clients/sync.sh of luminyra/.github and commit the result"
@@ -66,16 +66,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: clients/typescript/package-lock.json
+          cache-dependency-path: sdk/typescript/package-lock.json
 
       - name: Generated code is current
-        working-directory: clients/typescript
+        working-directory: sdk/typescript
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           if [[ -f tool/generate.mjs ]]; then node tool/generate.mjs --check; fi
 
       - name: TypeScript
-        working-directory: clients/typescript
+        working-directory: sdk/typescript
         run: npm test
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -88,7 +88,7 @@ jobs:
           gradle-version: '9.7.1'
 
       - name: Kotlin
-        working-directory: clients/android
+        working-directory: sdk/kotlin
         run: gradle --console=plain test
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build
-          key: swift-${{ runner.os }}-${{ hashFiles('Package.swift', 'clients/apple/**') }}
+          key: swift-${{ runner.os }}-${{ hashFiles('Package.swift', 'sdk/swift/**') }}
           restore-keys: swift-${{ runner.os }}-
 
       - run: swift test

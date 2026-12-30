@@ -6,7 +6,7 @@
 
 * **HTTP 来源**指面向调用方的 HTTP/JSON 路由契约。`clients/rpc.json` 只是“哪些方法进入客户端”的清单，文件名中的 `rpc` 不能单独证明服务已经暴露 gRPC。
 * **RPC 来源**指服务端实际拥有的 RPC 契约和注册产物。Protobuf 服务只有在存在 `*_grpc.pb.go`、服务注册代码或明确的 RPC listener 时，才在本表标为“有 RPC”。内部调用不计入该服务的对外用户 RPC。
-* **SDK 来源**分成两层。TypeScript、Swift、Kotlin 客户端由 `.github/clients` 的生成器写入各服务的 `clients/`，每个服务的 `sdk/` 目录则是 Go SDK，当前仍以服务自有的手写封装为主，部分封装调用生成的 gRPC client。
+* **SDK 来源**分成两层。TypeScript、Swift、Kotlin 客户端由 `.github/clients` 的生成器写入各服务自己的 `sdk/typescript`、`sdk/swift` 和 `sdk/kotlin`，Go SDK 位于 `sdk/go`，其中保留服务需要的手写 facade。`clients/` 只保存契约输入和契约测试，不保存语言 SDK 源码。
 
 ## 当前生成链路
 
@@ -14,7 +14,9 @@
 
 `bell`、`berth`、`crate`、`lark`、`murmur`、`till`、`ward` 的用户 API 位于 `api/proto/`。这些服务已经有 `api/buf.yaml`、`api/buf.gen.yaml`、`api/gen/go/**/*_grpc.pb.go` 和 `api/gen/go/**/*_trans.pb.go`。`google.api.http` 绑定同时描述 HTTP 路由，`*_trans.pb.go` 提供 Luminyra `rest.Gateway` 注册基础。
 
-现有跨端生成器位于 `.github/clients/generate.mjs`。它使用 `protobufjs` 读取 Proto 文件，按照 `clients/rpc.json` 选择方法，解析 HTTP 绑定和字段，再生成 TypeScript、Swift、Kotlin 的 HTTP 客户端。`.github/clients/runtime/` 提供三端共享 HTTP runtime。`.github/clients/sync.sh` 把生成器复制到每个服务的 `clients/typescript/tool/` 后生成并检查入库源码。
+现有跨端生成器位于 `.github/clients/generate.mjs`。它使用 `protobufjs` 读取 Proto 文件，按照 `clients/rpc.json` 选择方法，解析 HTTP 绑定和字段，再生成 TypeScript、Swift、Kotlin 的 HTTP 客户端。`.github/clients/runtime/` 提供三端共享 HTTP runtime。`.github/clients/sync.sh` 把生成器复制到每个服务的 `sdk/typescript/tool/`，再把生成结果写入该服务的 `sdk/<language>/` 并检查入库源码。
+
+每个服务的 `clients/` 只保存调用方契约和契约测试输入。`openapi.json` 是 OpenAPI-first 服务的 HTTP 契约，`rpc.json` 是公开方法与生成策略清单，`contract_test.go`、`server_test.go` 和 `contract.sh` 负责验证路由、字段绑定、鉴权和兼容性。它不是语言 SDK 的源码目录，也不承载发布包。最终 SDK 源码统一位于服务自己的 `sdk/go`、`sdk/typescript`、`sdk/swift` 和 `sdk/kotlin`。
 
 这条链路已经是“Proto 作为事实来源”，但生成器仍然是 Luminyra 自己维护的 HTTP facade 生成器，不能把它等同于标准的 gRPC/Connect SDK 生成器。
 
@@ -50,8 +52,8 @@
 | **coffer** | OpenAPI-first | `clients/openapi.json`；README 列出的 `/v1/*` HTTP API 与 handler 对齐 | 没有用户 API gRPC 契约；内部发现、事件或 provider 调用不计入对外 RPC | 三端由 OpenAPI 生成；`coffer/sdk/` 是手写 Go HTTP client 和 webhook/event 辅助 | 当前用 OpenAPI Generator/adapter。若需要对外 RPC，先新增 Proto 主契约并做版本迁移，不从现有 OpenAPI 反推 gRPC |
 | **weir** | OpenAPI-first | `clients/openapi.json`；`/weir/v1/*` HTTP API | 没有 Weir 用户 API gRPC server；测试中出现的 Ward gRPC client 是内部身份依赖 | 三端由 OpenAPI 生成；`weir/sdk/` 是手写 Go HTTP client、管理 API 和模型 provider transport | 保持 HTTP/OpenAPI 主契约。使用 OpenAPI Generator/adapter 生成基础模型，再由 Luminyra Forge 生成认证、分页和错误 facade |
 | **mast** | Mixed | `clients/openapi.json` 的 edge 路由；`clients/contract_test.go` 对齐 HTTP handler | `api/proto/mast/v1` 和 `mast/admin/v1` 的 `*_grpc.pb.go`、`*_trans.pb.go`；当前更像内部/后台事件 RPC | 三端当前按 OpenAPI 生成；`mast/sdk/` 另有手写 Go gRPC facade/reporter | 先按 API 面拆分 manifest。edge 用户 API 选择 OpenAPI 或迁移到 Proto 其中一个并停止双写，事件/后台 RPC 单独保留 Proto。完成决策前禁止声称 Mast 已有单一统一契约 |
-| **parley** | 特殊协议 | 手写 HTTP managed-meetings 和 admin 路由，无 `clients/openapi.json` | `api/proto/parley/v1/backend.proto` + `backend_grpc.pb.go`，由可选 gRPC listener 暴露给可信后端 | `parley/sdk/` 的 Go gRPC/backend 和 HTTP admin 封装；`clients/apple`、`clients/android`、`clients/react` 是手写 WebRTC/WebSocket SDK | 控制面可用 Buf + gRPC/Connect 生成，媒体/信令保持专用 SDK。不要让普通 HTTP CRUD generator 生成 PeerConnection、WebRTC 或信令状态机 |
-| **pier** | 特殊协议 | 无普通用户 HTTP API；HTTP 只用于 token/control 等辅助接口 | 无 gRPC 用户契约；主协议不是 gRPC，而是 TCP/WebSocket 上的自定义 binary frame | `clients/{apple,android,typescript}` 与 `pier/sdk/` 手写 frame、重连、push、心跳和会话逻辑 | 以自定义协议 schema/版本工具为主，必要时引入 Protobuf 只描述 frame payload。Forge 只做 manifest、版本和发布，不生成传输状态机 |
+| **parley** | 特殊协议 | 手写 HTTP managed-meetings 和 admin 路由，无 `clients/openapi.json` | `api/proto/parley/v1/backend.proto` + `backend_grpc.pb.go`，由可选 gRPC listener 暴露给可信后端 | `parley/sdk/go` 的 Go gRPC/backend 和 HTTP admin 封装；`sdk/swift`、`sdk/kotlin`、`sdk/react` 是手写 WebRTC/WebSocket SDK | 控制面可用 Buf + gRPC/Connect 生成，媒体/信令保持专用 SDK。不要让普通 HTTP CRUD generator 生成 PeerConnection、WebRTC 或信令状态机 |
+| **pier** | 特殊协议 | 无普通用户 HTTP API；HTTP 只用于 token/control 等辅助接口 | 无 gRPC 用户契约；主协议不是 gRPC，而是 TCP/WebSocket 上的自定义 binary frame | `pier/sdk/typescript`、`pier/sdk/swift`、`pier/sdk/kotlin` 与 `pier/sdk/go` 手写 frame、重连、push、心跳和会话逻辑 | 以自定义协议 schema/版本工具为主，必要时引入 Protobuf 只描述 frame payload。Forge 只做 manifest、版本和发布，不生成传输状态机 |
 
 ## 当前事实与推荐决策的边界
 
@@ -84,7 +86,7 @@
 4. **纳管 OpenAPI-first**。先让 `atoll`、`beacon`、`coffer`、`weir` 使用 OpenAPI Generator backend，由统一 manifest 生成但保持 API 不变。补齐 operationId、错误模型和认证声明后，再逐个评估 Proto 迁移。
 5. **解决 Mast 双契约**。列出 OpenAPI edge 与 Proto RPC 的方法集合，确认是否是两个独立 API 面。若同一业务面重复，选 Proto 或 OpenAPI 作为唯一主契约并删除另一份的生成职责；若确实独立，在 manifest 中拆成两个明确的 package。
 6. **隔离特殊协议**。Parley 只把 backend control plane 纳入标准 Proto 工具链，媒体与信令继续专用 SDK。Pier 维护 frame schema、兼容版本和协议测试，Forge 只负责版本和发布元数据。
-7. **统一发布**。所有生成 SDK 带契约版本、生成器版本和来源摘要，CI 拒绝未生成或与契约不一致的入库文件。迁移期间保留现有 `clients/{typescript,apple,android}` 包名和 Go module 路径，避免调用方一次性改名。
+7. **统一发布**。所有生成 SDK 带契约版本、生成器版本和来源摘要，CI 拒绝未生成或与契约不一致的入库文件。迁移完成后保持 Go module path 和各语言 SDK 对外包名兼容，避免调用方一次性改名。
 
 ## 结论
 
