@@ -35,8 +35,24 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           # v1.2.3 tags the root module; dir/v1.2.3 tags the module in dir.
-          version=${TAG##*/}
-          prefix=${TAG%"$version"}
+          version="${TAG##*/}"
+          prefix="${TAG%"$version"}"
+          # TypeScript, Swift, Kotlin and the coordinated SDK marker are
+          # validated by sdk-contract below. They are not Go modules and must
+          # not be sent through the public Go module proxy.
+          case "$prefix" in
+            sdk/typescript/|sdk/swift/|sdk/kotlin/|sdk/)
+              echo "Skipped Go consumer install for $TAG"
+              exit 0
+              ;;
+            sdk/*)
+              # Any other sdk/* tag is validated by sdk-contract. Do not send
+              # it to the Go module proxy, where the resulting error would
+              # hide the unsupported SDK prefix.
+              echo "Skipped Go consumer install for unsupported SDK tag $TAG"
+              exit 0
+              ;;
+          esac
           module="github.com/$REPO${prefix:+/${prefix%/}}"
           echo "module $module, version $version"
           cd "$(mktemp -d)"
@@ -50,6 +66,37 @@ jobs:
           # or ones holding only tests, which go build refuses.
           pkgs=$(go list -e -f '{{if and .GoFiles .Module (eq .Module.Path "'"$module"'")}}{{.ImportPath}}{{end}}' "$module/...")
           if [[ -z "$pkgs" ]]; then echo "::error::no packages found in $module@$version"; exit 1; fi
-          go get $pkgs
-          go build $pkgs
+          mapfile -t packages <<<"$pkgs"
+          go get "${packages[@]}"
+          go build "${packages[@]}"
           echo "### Installed $module@$version ($(wc -w <<<"$pkgs") packages)" >> "$GITHUB_STEP_SUMMARY"
+
+  sdk-contract:
+    # Validate the package metadata and module path for language SDK tags.
+    # Keeping this in the reusable workflow makes every service use the same
+    # release contract without duplicating shell checks in each repository.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: luminyra/.github
+          path: .sdk-release-tools
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/scripts/check-sdk-release.sh
+          persist-credentials: false
+
+      - name: Check SDK tag and package metadata
+        env:
+          REPOSITORY: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: bash .sdk-release-tools/.github/scripts/check-sdk-release.sh "$REPOSITORY" "$TAG"

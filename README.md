@@ -12,7 +12,8 @@ This repository maintains Luminyra’s public profile and shared community files
 | File | Purpose |
 | --- | --- |
 | [`profile/README.md`](profile/README.md) | Introduces the libraries on the organization profile. |
-| [`clients/`](clients) | Maintains shared contract fixtures and the cross-language SDK generator. Generated SDK source is published inside each service repository under `sdk/<language>`. |
+| [`sdk/`](sdk) | Maintains the shared SDK generator and contract test template. Generated SDK source is published inside each service repository under `sdk/<language>`. |
+| [`SDK_RELEASES.md`](SDK_RELEASES.md) | Defines SDK package versions, Go module paths and language-specific release tags. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Explains how to contribute and which checks to run. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Describes community expectations and how to report concerns. |
 | [`SECURITY.md`](SECURITY.md) | Explains how to report vulnerabilities privately. |
@@ -40,7 +41,7 @@ Add it to the [profile’s library table](profile/README.md#choose-a-library). C
 
 ### Change the client generator
 
-Each service vendors the shared generator under `sdk/typescript/tool`, so SDK generation works offline. Edit the canonical generator here, then run `clients/sync.sh` with the service repositories beside this repository and `npm ci` done in each service's `sdk/typescript`. The script copies the generator and regenerates the service-owned SDK directories. The [Clients workflow](.github/workflows/clients.yml) fails when a service copy differs, so update the generator copy and generated SDK source together.
+Each service vendors the shared generator under `sdk/typescript/tool`, so SDK generation works offline. Edit the canonical generator here, then run `sdk/sync.sh` with the service repositories beside this repository and `npm ci` done in each service's `sdk/typescript`. The script copies the generator and regenerates the service-owned SDK directories. The [SDK workflow](.github/workflows/sdk.yml) fails when a service copy differs, so update the generator copy and generated SDK source together.
 
 ### Replace the banners
 

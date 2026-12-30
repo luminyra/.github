@@ -1,12 +1,12 @@
-# Checks the user clients of a service: that the generated code is current, and
+# Checks the SDKs of a service: that the generated code is current, and
 # the tests of all three languages. Swift runs only when its files changed.
-name: Clients
+name: SDK
 
 on:
   workflow_call:
     inputs:
       contract:
-        description: Command that runs the TypeScript and Kotlin clients against the real service (empty to skip).
+        description: Command that runs the TypeScript and Kotlin SDKs against the real service (empty to skip).
         type: string
         default: ''
 
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  sdk:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -43,22 +43,22 @@ jobs:
           echo "apple=$apple" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: hashFiles('clients/rpc.json') != ''
+        if: hashFiles('sdk/contract/rpc.json') != ''
         with:
           repository: luminyra/.github
           path: .generator
-          sparse-checkout: clients
+          sparse-checkout: sdk
           persist-credentials: false
 
       - name: The generator is the shared one
-        if: hashFiles('clients/rpc.json') != ''
+        if: hashFiles('sdk/contract/rpc.json') != ''
         run: |
           current=true
-          compare() { diff -r ".generator/clients/$1" "$2" || current=false; }
+          compare() { diff -r ".generator/sdk/$1" "$2" || current=false; }
           for file in generate.mjs openapi.mjs runtime; do compare "$file" "sdk/typescript/tool/$file"; done
-          if [[ -f clients/openapi.json ]]; then compare contract_test.go clients/contract_test.go; fi
+          if [[ -f sdk/contract/openapi.json ]]; then compare contract_test.go sdk/contract/contract_test.go; fi
           if [[ "$current" == false ]]; then
-            echo "::error::Run clients/sync.sh of luminyra/.github and commit the result"
+            echo "::error::Run sdk/sync.sh of luminyra/.github and commit the result"
             exit 1
           fi
 
@@ -104,8 +104,8 @@ jobs:
         run: bash -euo pipefail -c "$CONTRACT"
 
   swift:
-    needs: check
-    if: needs.check.outputs.apple == 'true'
+    needs: sdk
+    if: needs.sdk.outputs.apple == 'true'
     runs-on: macos-26
     timeout-minutes: 15
     steps:

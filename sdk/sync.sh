@@ -8,9 +8,9 @@ for service; do
     tool="$root/$service/sdk/typescript/tool"
     mkdir -p "$tool"
     rm -rf "$tool/runtime"
-    cp -R "$root"/.github/clients/*.mjs "$root/.github/clients/runtime" "$tool/"
-    if [ -f "$root/$service/clients/openapi.json" ]; then
-        cp "$root/.github/clients/contract_test.go" "$root/$service/clients/"
+    cp -R "$root"/.github/sdk/*.mjs "$root/.github/sdk/runtime" "$tool/"
+    if [ -f "$root/$service/sdk/contract/openapi.json" ]; then
+        cp "$root/.github/sdk/contract_test.go" "$root/$service/sdk/contract/"
     fi
     (cd "$root/$service/sdk/typescript" && node tool/generate.mjs)
     echo "$service"
