@@ -13,10 +13,16 @@
 //   node tool/generate.mjs [--check] [typescript|swift|kotlin ...]
 //
 // Without a language it takes every target of rpc.json.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { openapi } from './openapi.mjs'
 
 const clients = new URL('../../', import.meta.url)
+// SDK_OUTPUT_DIR stages generated files without changing contract or runtime inputs.
+const outputRoot = process.env.SDK_OUTPUT_DIR
+  ? pathToFileURL(resolve(process.cwd(), process.env.SDK_OUTPUT_DIR) + '/')
+  : clients
 const protos = new URL('../api/proto/', clients)
 const spec = JSON.parse(readFileSync(new URL('rpc.json', clients), 'utf8'))
 const { client, appId = false, context = false, services, required = {}, omit = {}, only = {}, pushes } = spec
@@ -586,8 +592,11 @@ const stale = []
 for (const target of chosen.length ? chosen : spec.targets) {
   const files = { ...runtimes[target](), ...generators[target](methods) }
   for (const [file, source] of Object.entries(files)) {
-    const path = new URL(file, clients)
-    if (!check) writeFileSync(path, source)
+    const path = new URL(file, outputRoot)
+    if (!check) {
+      mkdirSync(new URL('.', path), { recursive: true })
+      writeFileSync(path, source)
+    }
     else if (!existsSync(path) || source !== readFileSync(path, 'utf8')) stale.push('clients/' + file)
   }
 }

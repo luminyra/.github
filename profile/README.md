@@ -161,7 +161,6 @@ Choose services independently. For chat, Pier holds client connections using Moo
 | Project | Use it to |
 | :-- | :-- |
 | [**deck**](https://github.com/luminyra/deck) | Manage apps and services from one web console with Ward sign-in. |
-| [**sail**](https://github.com/luminyra/sail) | Connect Dart and Flutter apps to Ward, Pier, Lark and Till. |
 
 For backend integrations, look in each service repository for its Go SDK, API definitions and event contracts. For example, [Ward’s SDK](https://github.com/luminyra/ward/tree/main/sdk) lets a service verify caller identities.
 
@@ -301,7 +300,6 @@ Each README says when to use the library and how. The full API, with tested exam
     <td align="center" width="25%"><a href="https://github.com/luminyra/deck"><img src="https://images.luminyra.dev/luminyra/github/deck/cover.webp" alt="A wooden helm with a compass star, two gauges and a pair of red levers." width="200"><br><strong>deck</strong></a></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="https://github.com/luminyra/sail"><img src="https://images.luminyra.dev/luminyra/github/sail/cover.webp" alt="A paper boat with a coral sail rides a blue wave, trailing a dotted line." width="200"><br><strong>sail</strong></a></td>
     <td align="center" width="25%"><a href="https://github.com/luminyra/tug"><img src="https://images.luminyra.dev/luminyra/github/tug/cover.webp" alt="A tugboat tows a barge carrying two wooden crates." width="200"><br><strong>tug</strong></a></td>
   </tr>
 </table>
