@@ -25,7 +25,7 @@ Some libraries depend on others, for example `memo`, `resil`, `rx` and `srv` on 
 
 ## Checks
 
-Every repository has a Makefile; run `make` to list the targets. CI runs `make check` through the organization's [shared workflow](.github/workflows/go.yml), then requires `go fix -diff` to be empty and `govulncheck` to pass in every module:
+The [shared Go workflow](.github/workflows/go.yml) runs `make check`, including the `go fix -diff` gate, and scans every module with `govulncheck`. The job summary shows whether the Go module and build cache was restored, followed by the coverage results.
 
 ```sh
 make check      # formatting, go mod tidy, go vet, shuffled race tests with the coverage gate, examples
@@ -34,6 +34,12 @@ make cover      # race tests and library coverage; fails below 95% (COVER_MIN)
 make bench      # benchmarks, saved to bench.txt (BENCH=regexp, COUNT=runs)
 make examples   # run the examples
 ```
+
+Pull requests run each fuzz target in `make check` with `FUZZTIME=1s`. Race detection stays enabled, with `GORACE=atexit_sleep_ms=0` to skip the one-second wait at process exit. Pushes and local runs keep the full fuzz budget and default exit delay. Any integration suites in `make check` run in both cases.
+
+CI scans up to two modules at a time with `govulncheck`. For four or more modules, the job downloads one snapshot of the Go vulnerability database and compares its metadata with the live index. If the download or comparison fails, each scan uses the online database.
+
+Make targets run serially by default. Repositories with independent targets can set `check-jobs: 2` in the shared workflow call after verifying `make -j2 --output-sync=target check`.
 
 Pushing a release tag (`v1.2.3`, or `dir/v1.2.3` for a sub-module) runs the [release check](.github/workflows/release.yml), which installs the tagged module through the public module proxy as a user would.
 

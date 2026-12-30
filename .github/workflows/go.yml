@@ -1,8 +1,6 @@
-# Reusable CI for the Luminyra Go libraries. Each repository's ci.yml calls
-# it; the repository's `make check` is the single list of checks, so CI and
-# local runs cannot drift apart. That includes the `go fix` gate, which fails
-# when any module would change. CI also checks existing migrations against
-# the base revision and runs govulncheck in every module.
+# Each repository's make check defines the same gates locally and in CI.
+# PRs use a shorter fuzz budget. Pushes keep the repository defaults.
+# CI also checks applied migrations and runs govulncheck in every module.
 name: Go
 
 on:
@@ -17,9 +15,13 @@ on:
         type: string
         default: ''
       cache:
-        description: Cache Go modules and builds; enable for repositories with a go.sum.
+        description: Cache Go modules and builds.
         type: boolean
-        default: false
+        default: true
+      check-jobs:
+        description: Set to 2 for repositories with independent make check targets.
+        type: number
+        default: 1
 
 permissions:
   contents: read
@@ -56,11 +58,15 @@ jobs:
             }
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        id: go
         with:
           go-version: '1.27.x'
           check-latest: true
           cache: ${{ inputs.cache }}
-          cache-dependency-path: '**/go.sum'
+          # Dependency-free modules have go.mod but no go.sum.
+          cache-dependency-path: |
+            **/go.mod
+            **/go.sum
 
       - name: Install buf
         if: inputs.buf-version != ''
@@ -77,24 +83,68 @@ jobs:
           bun-version: ${{ inputs.bun-version }}
 
       - name: make check
-        run: make check 2>&1 | tee "$RUNNER_TEMP/check.txt"
-
-      - name: Coverage summary
-        if: always()
+        env:
+          CHECK_JOBS: ${{ inputs.check-jobs }}
         run: |
-          {
-            echo '### Statement coverage'
-            echo
-            awk '/^== / { module = $2 } /^coverage:/ { printf "    %-10s %s\n", (module == "" ? "." : module), $2 }' "$RUNNER_TEMP/check.txt"
-          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            export FUZZTIME=1s
+            # Skip the race detector's one-second exit delay per test binary on PRs.
+            export GORACE=atexit_sleep_ms=0
+          fi
+          if [[ "$CHECK_JOBS" == 2 ]]; then export MAKEFLAGS="-j2 --output-sync=target"; fi
+          make check 2>&1 | tee "$RUNNER_TEMP/check.txt"
+
+      - name: Check summary
+        if: ${{ !cancelled() }}
+        env:
+          CACHE_ENABLED: ${{ inputs.cache }}
+          CACHE_HIT: ${{ steps.go.outputs.cache-hit }}
+        run: |
+          case "$CACHE_ENABLED:$CACHE_HIT" in
+            false:*) cache=disabled ;;
+            true:true) cache=hit ;;
+            true:false) cache=miss ;;
+            *) cache=unavailable ;;
+          esac
+          printf 'Go module and build cache: %s\n\n' "$cache" >> "$GITHUB_STEP_SUMMARY"
+          log="$RUNNER_TEMP/check.txt"
+          [[ -f "$log" ]] || exit 0
+          awk '
+            /^== / { module = $2 }
+            /^(total:[[:space:]]+\(statements\)|((source|sdk(\/meter)?|event) )?coverage:)[[:space:]]+[0-9.]+%/ {
+              if (!rows++) print "### Statement coverage\n"
+              if ($1 == "coverage:" && module != "") printf "    %-10s %s\n", module, $0
+              else if ($1 == "total:") print "    coverage: " $NF
+              else print "    " $0
+              module = ""
+            }
+          ' "$log" >> "$GITHUB_STEP_SUMMARY"
 
       - name: govulncheck
         run: |
           go install "golang.org/x/vuln/cmd/govulncheck@$GOVULNCHECK_VERSION"
-          status=0
-          while read -r mod; do
-            dir=$(dirname "$mod")
-            echo "== $dir"
-            (cd "$dir" && "$(go env GOPATH)/bin/govulncheck" ./...) || status=1
-          done < <(find . -name go.mod -not -path './.git/*' | sort)
-          exit "$status"
+          scanner="$(go env GOPATH)/bin/govulncheck"
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          find . -name go.mod -not -path './.git/*' -print0 | sort -z > "$tmp/modules"
+          [[ -s "$tmp/modules" ]] || { echo "::error::No Go modules found"; exit 1; }
+
+          # Amortize downloads across multiple scan batches. Never reuse a database across jobs.
+          db=https://vuln.go.dev
+          if (( $(grep -cz . "$tmp/modules") >= 4 )); then
+            if curl -fsS --max-time 15 "$db/vulndb.zip" -o "$tmp/db.zip" &&
+               unzip -q "$tmp/db.zip" -d "$tmp/db" &&
+               curl -fsS --max-time 5 "$db/index/db.json" | cmp -s - "$tmp/db/index/db.json"; then
+              db="file://$tmp/db"
+            else
+              echo "::notice::Could not verify a fresh snapshot. Scanning online."
+            fi
+          fi
+          export scanner db
+          # Scan every module and label interleaved diagnostics with its path.
+          # shellcheck disable=SC2016 # The child shell reads each module path.
+          xargs -0 -n1 -P2 bash -eo pipefail -c '
+            dir=$(dirname "$1")
+            cd "$dir"
+            "$scanner" -db "$db" ./... 2>&1 | awk -v dir="$dir" "{ print dir, \$0 }"
+          ' _ < "$tmp/modules"
