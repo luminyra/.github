@@ -1,0 +1,122 @@
+# Checks the user clients of a service: that the generated code is current, and
+# the tests of all three languages. Swift runs only when its files changed.
+name: Clients
+
+on:
+  workflow_call:
+    inputs:
+      contract:
+        description: Command that runs the TypeScript and Kotlin clients against the real service (empty to skip).
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      apple: ${{ steps.changes.outputs.apple }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Compare to the start of the push, including multi-commit pushes.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Changed files
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          apple=true
+          # The first push of a branch and a rewritten one have no base to compare to.
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]] && git cat-file -e "$BASE^{commit}"; then
+            range="$BASE...HEAD"
+            if git diff --quiet "$range" -- clients/apple Package.swift; then apple=false; fi
+          fi
+          echo "apple=$apple" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: hashFiles('clients/rpc.json') != ''
+        with:
+          repository: luminyra/.github
+          path: .generator
+          sparse-checkout: clients
+          persist-credentials: false
+
+      - name: The generator is the shared one
+        if: hashFiles('clients/rpc.json') != ''
+        run: |
+          current=true
+          compare() { diff -r ".generator/clients/$1" "$2" || current=false; }
+          for file in generate.mjs openapi.mjs runtime; do compare "$file" "clients/typescript/tool/$file"; done
+          if [[ -f clients/openapi.json ]]; then compare contract_test.go clients/contract_test.go; fi
+          if [[ "$current" == false ]]; then
+            echo "::error::Run clients/sync.sh of luminyra/.github and commit the result"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: clients/typescript/package-lock.json
+
+      - name: Generated code is current
+        working-directory: clients/typescript
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [[ -f tool/generate.mjs ]]; then node tool/generate.mjs --check; fi
+
+      - name: TypeScript
+        working-directory: clients/typescript
+        run: npm test
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: '9.7.1'
+
+      - name: Kotlin
+        working-directory: clients/android
+        run: gradle --console=plain test
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: inputs.contract != ''
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+
+      - name: Against the real service
+        if: inputs.contract != ''
+        env:
+          CONTRACT: ${{ inputs.contract }}
+        run: bash -euo pipefail -c "$CONTRACT"
+
+  swift:
+    needs: check
+    if: needs.check.outputs.apple == 'true'
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build
+          key: swift-${{ runner.os }}-${{ hashFiles('Package.swift', 'clients/apple/**') }}
+          restore-keys: swift-${{ runner.os }}-
+
+      - run: swift test
