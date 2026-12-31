@@ -20,6 +20,7 @@ sdk/
 | 服务根 Go module | 根目录 `go.mod` | `v0.16.0` | `go get github.com/luminyra/atoll@v0.16.0` |
 | Go SDK | `sdk/go/go.mod` 的 module 路径 | `sdk/go/v0.1.0` | `go get github.com/luminyra/atoll/sdk/go@v0.1.0` |
 | TypeScript SDK | `sdk/typescript/package.json` 的 `version` | `sdk/typescript/v0.1.0` | `npm install @luminyra/atoll@0.1.0` |
+| 浏览器辅助包 | `sdk/typescript/web/package.json` 的 `version` | `sdk/typescript/web/v0.1.0` | `npm install @luminyra/crate-upload@0.1.0` |
 | React SDK | `sdk/react/package.json` 的 `version` | `sdk/react/v0.1.0` | `npm install @luminyra/parley-react@0.1.0` |
 | Swift SDK | SwiftPM 由 Git tag 解析版本 | `sdk/swift/v0.1.0` | Swift Package URL + `from: "0.1.0"` |
 | Kotlin SDK | `sdk/kotlin/gradle.properties` 或 Gradle `version` | `sdk/kotlin/v0.1.0` | Maven/Gradle 坐标使用 `0.1.0` |
@@ -45,8 +46,24 @@ Go SDK 的 tag 必须是 `sdk/go/vX.Y.Z`。Go module proxy 会把它识别为 `s
 2. 更新对应语言包的版本字段。Go 只需保证 module 路径正确，TypeScript、React、Kotlin 必须写入包版本，Swift 由 tag 提供版本。
 3. 更新 `CHANGELOG.md`，在对应条目中写入完整 tag，例如 `Released as \`sdk/typescript/v0.1.0\``。
 4. 推送语言专属 tag。服务仓库的 release workflow 必须同时匹配 `v*` 与 `**/v*`，这样两级 SDK tag（例如 `sdk/typescript/v0.1.0`）才会触发。共享 release workflow 会先通过包版本与 module 路径检查，再执行语言对应的构建检查。
-5. 需要把多种语言作为同一契约快照发布时，再推送 `sdk/vX.Y.Z` 协调 tag。该 tag 不能覆盖或重写已有 tag。
-6. GitHub Release 由独立的 publish workflow 创建。目录前缀的 SDK release 默认不标记为 latest。
+5. TypeScript 和 React 的 tag 会自动发布到 npm，见下一节。
+6. 需要把多种语言作为同一契约快照发布时，再推送 `sdk/vX.Y.Z` 协调 tag。该 tag 不能覆盖或重写已有 tag。
+7. GitHub Release 由独立的 publish workflow 创建。目录前缀的 SDK release 默认不标记为 latest。
+
+## 发布到 npm
+
+`sdk/typescript/vX.Y.Z`、`sdk/typescript/web/vX.Y.Z` 和 `sdk/react/vX.Y.Z` 这三类 tag 推送后，仓库的 `release.yml` 会调用共享的 `npm.yml`，测试、打包并把该版本发布到 [npmjs.com](https://www.npmjs.com/org/luminyra)。仓库里不保存 npm token：npm 通过 [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) 信任对应仓库的 `release.yml`。
+
+- `package.json` 必须有 `license`、与仓库一致的 `repository.url` 和 `repository.directory`，否则检查或 npm 会拒绝发布。包目录里要有 `LICENSE`。
+- npm 上已有的版本不能覆盖，要修正就发新版本。同一 tag 的任务重跑时，已发布的版本会跳过。
+- 不要重命名 `release.yml`。npm 按文件名校验，改名后要重新配置。
+- 新增一个包时，npm 要求包先存在，才能配置信任关系。首次由 `luminyra` 组织的 owner 手动运行 `npm publish --access public`，再运行：
+
+  ```sh
+  npm trust github @luminyra/<包名> --repo luminyra/<仓库> --file release.yml --allow-publish
+  ```
+
+  需要 npm 11.15 或更高版本。配置后两天内要通过 tag 成功发布一次，否则信任关系会过期。
 
 ## 版本兼容
 

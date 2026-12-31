@@ -41,7 +41,7 @@ jobs:
           # validated by sdk-contract below. They are not Go modules and must
           # not be sent through the public Go module proxy.
           case "$prefix" in
-            sdk/typescript/|sdk/swift/|sdk/kotlin/|sdk/)
+            sdk/typescript/|sdk/typescript/web/|sdk/react/|sdk/swift/|sdk/kotlin/|sdk/)
               echo "Skipped Go consumer install for $TAG"
               exit 0
               ;;

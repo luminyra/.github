@@ -83,6 +83,13 @@ jobs:
         working-directory: sdk/typescript
         run: npm test
 
+      - name: Browser helper
+        if: hashFiles('sdk/typescript/web/package-lock.json') != ''
+        working-directory: sdk/typescript/web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin

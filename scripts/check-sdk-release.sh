@@ -33,31 +33,31 @@ check_go() {
   }
 }
 
-check_typescript() {
-  local file=sdk/typescript/package.json actual
-  [[ -f "$file" ]] || { echo "::error::missing $file for TypeScript SDK release"; return 1; }
+# An npm package names its version, and where npm finds its source: npm
+# refuses a trusted publisher whose repository the package does not name.
+check_npm() {
+  local dir=$1 label=$2 file="$1/package.json" actual
+  [[ -f "$file" ]] || { echo "::error::missing $file for $label release"; return 1; }
   actual=$(read_package_version "$file") || {
     echo "::error::$file must contain a package version"
     return 1
   }
   [[ "$actual" == "$version" ]] || {
     echo "::error::$file declares $actual, expected $version"
+    return 1
+  }
+  jq -e --arg url "git+https://github.com/$repo.git" --arg dir "$dir" \
+    '.repository.url == $url and .repository.directory == $dir and (.private | not)' "$file" >/dev/null || {
+    echo "::error::$file needs repository.url git+https://github.com/$repo.git and repository.directory $dir"
     return 1
   }
 }
 
-check_react() {
-  local file=sdk/react/package.json actual
-  [[ -f "$file" ]] || { echo "::error::missing $file for React SDK release"; return 1; }
-  actual=$(read_package_version "$file") || {
-    echo "::error::$file must contain a package version"
-    return 1
-  }
-  [[ "$actual" == "$version" ]] || {
-    echo "::error::$file declares $actual, expected $version"
-    return 1
-  }
-}
+check_typescript() { check_npm sdk/typescript 'TypeScript SDK'; }
+
+check_web() { check_npm sdk/typescript/web 'browser helper'; }
+
+check_react() { check_npm sdk/react 'React SDK'; }
 
 check_kotlin() {
   local props=sdk/kotlin/gradle.properties build=sdk/kotlin/build.gradle.kts actual=''
@@ -102,6 +102,10 @@ case "$prefix" in
   sdk/typescript)
     check_typescript
     ;;
+  sdk/typescript/web)
+    # A browser package beside the TypeScript SDK, such as crate-upload.
+    check_web
+    ;;
   sdk/react)
     check_react
     ;;
@@ -120,7 +124,7 @@ case "$prefix" in
     ;;
   *)
     if [[ "$prefix" == sdk/* ]]; then
-      echo "::error::unsupported SDK release tag prefix '$prefix'. Use sdk/go/vX.Y.Z, sdk/typescript/vX.Y.Z, sdk/react/vX.Y.Z, sdk/swift/vX.Y.Z, sdk/kotlin/vX.Y.Z, or sdk/vX.Y.Z"
+      echo "::error::unsupported SDK release tag prefix '$prefix'. Use sdk/go/vX.Y.Z, sdk/typescript/vX.Y.Z, sdk/typescript/web/vX.Y.Z, sdk/react/vX.Y.Z, sdk/swift/vX.Y.Z, sdk/kotlin/vX.Y.Z, or sdk/vX.Y.Z"
       exit 1
     fi
     # Other directory-prefixed tags are existing Go sub-module releases. They
