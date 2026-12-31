@@ -92,11 +92,11 @@ jobs:
           path: .sdk-release-tools
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            .github/scripts/check-sdk-release.sh
+            scripts/check-sdk-release.sh
           persist-credentials: false
 
       - name: Check SDK tag and package metadata
         env:
           REPOSITORY: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: bash .sdk-release-tools/.github/scripts/check-sdk-release.sh "$REPOSITORY" "$TAG"
+        run: bash .sdk-release-tools/scripts/check-sdk-release.sh "$REPOSITORY" "$TAG"

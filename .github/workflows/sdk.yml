@@ -1,5 +1,5 @@
 # Checks the SDKs of a service: that the generated code is current, and
-# the tests of all three languages. Swift runs only when its files changed.
+# the tests of all three languages. Swift and Kotlin on iOS run only when their files changed.
 name: SDK
 
 on:
@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       apple: ${{ steps.changes.outputs.apple }}
+      kotlin-ios: ${{ steps.changes.outputs.kotlin-ios }}
     defaults:
       run:
         shell: bash
@@ -35,12 +36,16 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           apple=true
+          ios=true
           # The first push of a branch and a rewritten one have no base to compare to.
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]] && git cat-file -e "$BASE^{commit}"; then
             range="$BASE...HEAD"
             if git diff --quiet "$range" -- sdk/swift Package.swift; then apple=false; fi
+            if git diff --quiet "$range" -- sdk/kotlin; then ios=false; fi
           fi
+          if [[ ! -d sdk/kotlin/src/iosMain ]]; then ios=false; fi
           echo "apple=$apple" >> "$GITHUB_OUTPUT"
+          echo "kotlin-ios=$ios" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: hashFiles('sdk/contract/rpc.json') != ''
@@ -120,3 +125,29 @@ jobs:
           restore-keys: swift-${{ runner.os }}-
 
       - run: swift test
+
+  kotlin-ios:
+    needs: sdk
+    if: needs.sdk.outputs.kotlin-ios == 'true'
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: '9.7.1'
+
+      - working-directory: sdk/kotlin
+        run: |
+          # The standalone mode that Kotlin uses by default has no keychain.
+          device=$(xcrun simctl create sdk com.apple.CoreSimulator.SimDeviceType.iPhone-17)
+          xcrun simctl bootstatus "$device" -b
+          gradle --console=plain -Pios.simulator="$device" iosSimulatorArm64Test

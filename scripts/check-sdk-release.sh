@@ -23,7 +23,8 @@ read_package_version() {
 }
 
 check_go() {
-  local file=sdk/go/go.mod expected="$root_module/sdk/go" actual
+  local dir=${1:-sdk/go} actual
+  local file="$dir/go.mod" expected="$root_module/$dir"
   [[ -f "$file" ]] || { echo "::error::missing $file for Go SDK release"; return 1; }
   actual=$(awk '$1 == "module" { print $2; exit }' "$file")
   [[ "$actual" == "$expected" ]] || {
@@ -94,8 +95,9 @@ case "$prefix" in
       }
     fi
     ;;
-  sdk/go)
-    check_go
+  sdk/go | sdk/go/*)
+    # A module nested in the Go SDK, such as sdk/go/meter, has tags of its own.
+    check_go "$prefix"
     ;;
   sdk/typescript)
     check_typescript

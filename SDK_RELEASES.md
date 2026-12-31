@@ -51,7 +51,7 @@ Go SDK 的 tag 必须是 `sdk/go/vX.Y.Z`。Go module proxy 会把它识别为 `s
 ## 版本兼容
 
 - 修复错误、增加可选字段或保持源码兼容的变更递增 patch 或 minor 版本。
-- 删除 API、改变必填字段、改变 wire 或错误语义时递增 major 版本。
+- 删除 API、改变必填字段、改变 wire 或错误语义属于不兼容变更，1.0 之前递增 minor 版本，1.0 起递增 major 版本。
 - Protobuf 服务先通过 Buf breaking 检查，OpenAPI 服务先通过 contract test。生成器或 runtime 的变更也要写入 changelog。
 - 生成文件必须和契约、生成器版本一致。不要手工修改生成的模型和 transport。
 
