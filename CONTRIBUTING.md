@@ -2,6 +2,8 @@
 
 Thank you for helping improve the luminyra libraries. This guide applies to every repository in the organization.
 
+Maintainers push to `main` themselves and follow the [development standard](DEVELOPMENT.md) (in Chinese). Everyone else opens a pull request as described below.
+
 Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md). For questions about using a library, see [getting help](SUPPORT.md).
 
 ## Before you start

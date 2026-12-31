@@ -14,6 +14,7 @@ This repository maintains Luminyra’s public profile and shared community files
 | [`profile/README.md`](profile/README.md) | Introduces the libraries on the organization profile. |
 | [`sdk/`](sdk) | Maintains the shared SDK generator and contract test template. Generated SDK source is published inside each service repository under `sdk/<language>`. |
 | [`SDK_RELEASES.md`](SDK_RELEASES.md) | Defines SDK package versions, Go module paths and language-specific release tags. |
+| [`DEVELOPMENT.md`](DEVELOPMENT.md) | Sets the rules for maintainers and their agents, in Chinese: commits, checks, dependency updates and releases. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Explains how to contribute and which checks to run. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Describes community expectations and how to report concerns. |
 | [`SECURITY.md`](SECURITY.md) | Explains how to report vulnerabilities privately. |
